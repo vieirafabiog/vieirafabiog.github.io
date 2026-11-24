@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fábio Vieira Gambarini — Desenvolvedor de Soluções</title>
+    <meta
+      name="description"
+      content="Portfólio de Fábio Vieira Gambarini — Desenvolvedor de soluções focado em aplicações, automações e integrações. Criador do D1Sheet, SheetVerse e Smart Guide."
+    />
+    <meta name="author" content="Fábio Vieira Gambarini" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="canonical" href="https://vieirafabiog.github.io/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://vieirafabiog.github.io/" />
+    <meta property="og:title" content="Fábio Vieira Gambarini — Desenvolvedor de Soluções" />
+    <meta
+      property="og:description"
+      content="Aplicações, automações e integrações. Projetos open source como D1Sheet, SheetVerse, Smart Guide e data-2-sql."
+    />
+    <meta property="og:image" content="https://vieirafabiog.github.io/assets/foto-perfil.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Fábio Vieira Gambarini — Desenvolvedor de Soluções" />
+    <meta
+      name="twitter:description"
+      content="Aplicações, automações e integrações — projetos próprios e soluções práticas."
+    />
+    <meta name="twitter:image" content="https://vieirafabiog.github.io/assets/foto-perfil.png" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6821f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='16 18 22 12 16 6'/%3E%3Cpolyline points='8 6 2 12 8 18'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Fábio Vieira Gambarini",
+        "url": "https://vieirafabiog.github.io/",
+        "image": "https://vieirafabiog.github.io/assets/foto-perfil.png",
+        "jobTitle": "Desenvolvedor de Soluções",
+        "description": "Desenvolvedor de soluções criando aplicações, automações, integrações e projetos open source.",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Transportes Poloni S.A."
+        },
+        "sameAs": [
+          "https://github.com/vieirafabiog",
+          "https://www.linkedin.com/in/vieirafabiog"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- Navbar -->
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="nav-inner">
+        <a href="#topo" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span>vieirafabiog</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#certificados">Certificados</a>
+        </div>
+
+        <div class="nav-actions">
+          <a
+            href="https://www.linkedin.com/in/vieirafabiog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/vieirafabiog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+              />
+            </svg>
+            GitHub
+          </a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="page-shell" id="topo">
+      <!-- Hero -->
+      <header class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="node-badge orange">
+                <span>Desenvolvedor de Soluções</span>
+              </div>
+
+              <h1>Fábio Vieira Gambarini</h1>
+
+              <p class="hero-subtitle">
+                Gosto de transformar problemas do dia a dia em ferramentas úteis — criando
+                aplicações, automações e integrações no trabalho e em projetos próprios.
+              </p>
+
+              <div class="hero-cta">
+                <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+                <a
+                  href="https://www.linkedin.com/in/vieirafabiog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/vieirafabiog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  GitHub
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-photo-wrap">
+              <figure class="avatar-frame grid-frame">
+                <span class="corner-node corner-tl" aria-hidden="true"></span>
+                <span class="corner-node corner-tr" aria-hidden="true"></span>
+                <span class="corner-node corner-bl" aria-hidden="true"></span>
+                <span class="corner-node corner-br" aria-hidden="true"></span>
+                <img
+                  src="assets/foto-perfil.png"
+                  alt="Foto de perfil de Fábio Vieira Gambarini"
+                  class="avatar-img"
+                  width="280"
+                  height="280"
+                />
+              </figure>
+              <p class="avatar-caption">Aplicações · Automações · Integrações</p>
+            </div>
+          </div>
+
+          <div class="hero-strip grid-frame">
+            <span class="corner-node corner-tl" aria-hidden="true"></span>
+            <span class="corner-node corner-tr" aria-hidden="true"></span>
+            <span class="corner-node corner-bl" aria-hidden="true"></span>
+            <span class="corner-node corner-br" aria-hidden="true"></span>
+            <div class="strip-cell">
+              <span class="strip-label">Atuação atual</span>
+              <strong>Transportes Poloni S.A.</strong>
+            </div>
+            <div class="strip-cell">
+              <span class="strip-label">Foco</span>
+              <strong>Apps internos, APIs e automação</strong>
+            </div>
+            <div class="strip-cell">
+              <span class="strip-label">Projetos públicos</span>
+              <strong>Open source &amp; ferramentas web</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="conteudo">
+        <!-- Sobre & Stack -->
+        <section id="sobre" class="section">
+          <div class="container">
+            <div class="section-header left">
+              <span class="section-kicker">01 · Sobre</span>
+              <h2>Um pouco sobre o que eu faço</h2>
+            </div>
+
+            <div class="about-grid grid-frame">
+              <span class="corner-node corner-tl" aria-hidden="true"></span>
+              <span class="corner-node corner-tr" aria-hidden="true"></span>
+              <span class="corner-node corner-bl" aria-hidden="true"></span>
+              <span class="corner-node corner-br" aria-hidden="true"></span>
+
+              <div class="about-cell">
+                <p>
+                  Trabalho como desenvolvedor de soluções na <strong>Transportes Poloni S.A.</strong>,
+                  criando aplicações internas, automações, integrações entre sistemas e relatórios
+                  para apoiar os processos do dia a dia.
+                </p>
+                <p>
+                  Fora do trabalho, estou sempre estudando programação, arquitetura e sistemas.
+                  Também curto jogar — principalmente <strong>Call of Duty</strong> e
+                  <strong>Delta Force</strong> — e gosto de tirar projetos open source do papel
+                  quando esbarro em alguma dor prática que ainda não tem solução simples.
+                </p>
+                <p class="muted-note">
+                  Se tiver uma ideia ou um problema chato que gostaria de ver resolvido, pode me
+                  chamar no LinkedIn ou abrir uma issue no GitHub.
+                </p>
+              </div>
+
+              <div class="about-cell stack-cell">
+                <h3>Stack &amp; Ferramentas</h3>
+
+                <div class="stack-group">
+                  <span class="stack-group-label">Código &amp; Integração</span>
+                  <div class="tag-list">
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">APIs / OData v4</span>
+                    <span class="tag">Cloudflare Workers</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">Desenvolvimento com IA</span>
+                  </div>
+                </div>
+
+                <div class="stack-group">
+                  <span class="stack-group-label">Low-code &amp; Automação</span>
+                  <div class="tag-list">
+                    <span class="tag">AppSheet</span>
+                    <span class="tag">Power Apps</span>
+                    <span class="tag">Power Automate</span>
+                    <span class="tag">n8n</span>
+                  </div>
+                </div>
+
+                <div class="stack-group">
+                  <span class="stack-group-label">Estudando</span>
+                  <div class="tag-list">
+                    <span class="tag tag-subtle">OutSystems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projetos -->
+        <section id="projetos" class="section">
+          <div class="container">
+            <div class="section-top-row">
+              <div class="section-header left compact">
+                <span class="section-kicker">02 · Projetos</span>
+                <h2>Ferramentas, integrações e aplicações</h2>
+                <p>
+                  Projetos próprios, utilitários open source e sistemas em desenvolvimento. Os
+                  detalhes técnicos completos ficam documentados no portfólio do GitHub.
+                </p>
+              </div>
+
+              <a
+                href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                Portfólio completo ↗
+              </a>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+                Todos <span class="filter-count">6</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="integracao" role="tab" aria-selected="false">
+                Integrações &amp; Ferramentas <span class="filter-count">3</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="aplicacao" role="tab" aria-selected="false">
+                Aplicações <span class="filter-count">3</span>
+              </button>
+            </div>
+
+            <div class="projects-frame grid-frame">
+              <span class="corner-node corner-tl" aria-hidden="true"></span>
+              <span class="corner-node corner-tr" aria-hidden="true"></span>
+              <span class="corner-node corner-bl" aria-hidden="true"></span>
+              <span class="corner-node corner-br" aria-hidden="true"></span>
+              <div class="projects-grid-clip">
+                <div class="projects-grid" id="projects-grid">
+
+              <!-- D1Sheet -->
+              <article class="project-card featured" data-category="integracao">
+                <div class="project-meta">
+                  <span class="project-type">Integração · Open Source</span>
+                  <span class="status-pill live">v1.0 · MIT</span>
+                </div>
+                <h3>D1Sheet</h3>
+                <p class="project-tagline">Gateway OData v4 serverless para Cloudflare D1</p>
+                <p class="project-desc">
+                  Conecta bancos Cloudflare D1 (SQLite na edge) ao Google AppSheet, Power BI e Excel
+                  sem precisar manter servidor SQL dedicado. Lê o schema automaticamente, gera
+                  <code>/$metadata</code> e traduz filtros OData para SQLite parametrizado com CRUD
+                  completo.
+                </p>
+                <div class="tag-list">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Cloudflare Workers</span>
+                  <span class="tag">Cloudflare D1</span>
+                  <span class="tag">OData v4</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://vieirafabiog.github.io/D1Sheet/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-accent"
+                  >
+                    Site &amp; Simulador ↗
+                  </a>
+                  <a
+                    href="https://github.com/vieirafabiog/D1Sheet"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Repositório
+                  </a>
+                  <a
+                    href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/D1Sheet/README.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver detalhes
+                  </a>
+                </div>
+              </article>
+
+              <!-- SheetVerse -->
+              <article class="project-card" data-category="integracao">
+                <div class="project-meta">
+                  <span class="project-type">Integração · Open Source</span>
+                  <span class="status-pill live">Produção</span>
+                </div>
+                <h3>SheetVerse</h3>
+                <p class="project-tagline">Proxy OData v4 entre Google AppSheet e Microsoft Dataverse</p>
+                <p class="project-desc">
+                  Proxy serverless em Cloudflare Workers que intermedeia OAuth 2.0 (Entra ID) com
+                  cache de token, filtra o XML <code>$metadata</code> de 30 MB+ do Dataverse em
+                  tempo real e permite virtualizar nomes de colunas via Cloudflare KV.
+                </p>
+                <div class="tag-list">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Cloudflare Workers</span>
+                  <span class="tag">Dataverse</span>
+                  <span class="tag">AppSheet</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/vieirafabiog/SheetVerse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-accent"
+                  >
+                    Repositório ↗
+                  </a>
+                  <a
+                    href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/SheetVerse/README.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver detalhes
+                  </a>
+                </div>
+              </article>
+
+              <!-- Smart Guide -->
+              <article class="project-card" data-category="aplicacao">
+                <div class="project-meta">
+                  <span class="project-type">Aplicação · Self-hosted</span>
+                  <span class="status-pill wip">Em desenvolvimento</span>
+                </div>
+                <h3>Smart Guide</h3>
+                <p class="project-tagline">Treinamentos corporativos e guias passo a passo</p>
+                <p class="project-desc">
+                  Plataforma auto-hospedada via Docker Compose para centralizar manuais e
+                  treinamentos internos, com app mobile (pareamento por QR Code e estudo offline),
+                  exportação em PDF e conectores de storage para Local, S3, Azure e SharePoint.
+                </p>
+                <div class="tag-list">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Fastify</span>
+                  <span class="tag">Expo</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">Docker</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/vieirafabiog/SmartGuide"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-accent"
+                  >
+                    Repositório ↗
+                  </a>
+                  <a
+                    href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/Smart%20Guide/README.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver detalhes
+                  </a>
+                </div>
+              </article>
+
+              <!-- data-2-sql -->
+              <article class="project-card" data-category="integracao">
+                <div class="project-meta">
+                  <span class="project-type">Ferramenta Web</span>
+                  <span class="status-pill live">Online</span>
+                </div>
+                <h3>data-2-sql</h3>
+                <p class="project-tagline">Conversor de arquivos de dados para scripts SQL</p>
+                <p class="project-desc">
+                  Aplicação web para anexar arquivos de dados em diferentes formatos, ajustar os
+                  tipos das colunas e gerar SQL pronto para importar nos principais bancos
+                  relacionais sem conversão manual.
+                </p>
+                <div class="tag-list">
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">SQL</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://data-2-sql.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-accent"
+                  >
+                    Abrir site ↗
+                  </a>
+                  <a
+                    href="https://github.com/vieirafabiog/data2sql"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Repositório
+                  </a>
+                </div>
+              </article>
+
+              <!-- papyrus -->
+              <article class="project-card" data-category="aplicacao">
+                <div class="project-meta">
+                  <span class="project-type">Aplicação</span>
+                  <span class="status-pill wip">Em desenvolvimento</span>
+                </div>
+                <h3>papyrus</h3>
+                <p class="project-tagline">Gestão Eletrônica de Documentos (GED)</p>
+                <p class="project-desc">
+                  Plataforma centralizada para organizar arquivos espalhados em diferentes locais,
+                  conectando múltiplos storages com metadados estruturados e busca avançada direto
+                  no conteúdo dos documentos.
+                </p>
+                <div class="tag-list">
+                  <span class="tag">GED</span>
+                  <span class="tag">Multi-storage</span>
+                  <span class="tag">Busca avançada</span>
+                </div>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/vieirafabiog/papyrus"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-accent"
+                  >
+                    Repositório ↗
+                  </a>
+                </div>
+              </article>
+
+              <!-- wApps -->
+              <article class="project-card" data-category="aplicacao">
+                <div class="project-meta">
+                  <span class="project-type">Aplicação</span>
+                  <span class="status-pill private">Em desenvolvimento · Privado</span>
+                </div>
+                <h3>wApps</h3>
+                <p class="project-tagline">Construtor de aplicativos sem lock-in</p>
+                <p class="project-desc">
+                  Ideia em construção para criar sistemas internos simples e profissionais gerando
+                  front-end e back-end exportáveis, evitando prender o projeto à plataforma usada
+                  para desenvolvê-lo.
+                </p>
+                <div class="tag-list">
+                  <span class="tag">Codegen</span>
+                  <span class="tag">Sem lock-in</span>
+                </div>
+                <div class="project-links">
+                  <span class="link-muted">Repositório privado</span>
+                </div>
+              </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experiência -->
+        <section id="experiencia" class="section">
+          <div class="container">
+            <div class="section-header left">
+              <span class="section-kicker">03 · Experiência</span>
+              <h2>Trajetória profissional</h2>
+            </div>
+
+            <div class="timeline-vertical">
+              <div class="timeline-item current">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="timeline-header">
+                  <h3>Transportes Poloni S.A.</h3>
+                  <span class="timeline-period">jan. 2024 – atual</span>
+                </div>
+
+                <div class="role-list">
+                  <div class="role-item">
+                    <div class="role-top">
+                      <strong>Desenvolvedor de Soluções</strong>
+                      <span class="role-date">jun. 2025 – atual</span>
+                    </div>
+                    <p>
+                      Criação de aplicações internas, automação de processos, integração entre
+                      sistemas e desenvolvimento de relatórios.
+                    </p>
+                  </div>
+
+                  <div class="role-item">
+                    <div class="role-top">
+                      <strong>Analista de Dados</strong>
+                      <span class="role-date">abr. 2024 – atual</span>
+                    </div>
+                  </div>
+
+                  <div class="role-item">
+                    <div class="role-top">
+                      <strong>Controle de Médias de Consumo e Telemetria</strong>
+                      <span class="role-date">abr. 2024 – set. 2026</span>
+                    </div>
+                    <p>
+                      Acompanhamento de consumo de diesel por motorista e rota, análise de anomalias
+                      e construção de relatórios no Power BI.
+                    </p>
+                  </div>
+
+                  <div class="role-item">
+                    <div class="role-top">
+                      <strong>Operador de Checklist e Rastreamento</strong>
+                      <span class="role-date">jan. 2024 – abr. 2024</span>
+                    </div>
+                    <p>Atendimento a motoristas e operação de sistemas de rastreamento.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="timeline-header">
+                  <h3>LT Motos Iconha</h3>
+                  <span class="timeline-period">jan. 2023 – jan. 2024</span>
+                </div>
+                <p class="role-title-inline">Mecânico de Motos / Auxiliar de Escritório</p>
+                <p class="timeline-desc">
+                  Manutenção básica de motocicletas e motores monocilíndricos; apoio na
+                  identificação de problemas mecânicos e elétricos.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-node" aria-hidden="true"></span>
+                <div class="timeline-header">
+                  <h3>Transportadora Jolivan Ltda.</h3>
+                  <span class="timeline-period">fev. 2021 – jun. 2022</span>
+                </div>
+                <p class="role-title-inline">Jovem Aprendiz</p>
+                <p class="timeline-desc">Organização de papeletas e contato com motoristas.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Certificados -->
+        <section id="certificados" class="section">
+          <div class="container">
+            <div class="section-header left">
+              <span class="section-kicker">04 · Formação complementar</span>
+              <h2>Certificados</h2>
+            </div>
+
+            <div class="cert-list">
+              <details class="cert-box" open>
+                <summary>
+                  <span><strong>Hashtag Treinamentos</strong></span>
+                  <span class="cert-count">8 certificados</span>
+                </summary>
+                <ul>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1779490028209x875424027166070000" target="_blank" rel="noopener noreferrer">
+                      FlutterFlow Impressionador ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1779355106000x104879945392992060" target="_blank" rel="noopener noreferrer">
+                      Make Impressionador ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1779238438775x509192843241455600" target="_blank" rel="noopener noreferrer">
+                      Algoritmos e Lógicas de Programação ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1779227683700x906737916056576000" target="_blank" rel="noopener noreferrer">
+                      APIs de Inteligência Artificial ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1779147418659x249858138051298530" target="_blank" rel="noopener noreferrer">
+                      Supabase Impressionador ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1778977729177x779956605764685800" target="_blank" rel="noopener noreferrer">
+                      Power Apps Impressionador ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1778958421325x830352610897166300" target="_blank" rel="noopener noreferrer">
+                      Agentes de IA e N8N Impressionador ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://portalhashtag.com/certificado-hashtag/1778958238568x995471787079762000" target="_blank" rel="noopener noreferrer">
+                      Power Automate Impressionador ↗
+                    </a>
+                  </li>
+                </ul>
+              </details>
+
+              <details class="cert-box" open>
+                <summary>
+                  <span><strong>Professor Otto - Treinamentos</strong></span>
+                  <span class="cert-count">1 certificado</span>
+                </summary>
+                <ul>
+                  <li>
+                    <a href="https://www.ottoprofessor.com/verify/766264d172f291a4ec2896ebbd73d2315f06e2af" target="_blank" rel="noopener noreferrer">
+                      Acelera - SQL ↗
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div>
+            <strong>Fábio Vieira Gambarini</strong>
+            <p>Desenvolvedor de soluções</p>
+          </div>
+          <div class="footer-links">
+            <a href="https://www.linkedin.com/in/vieirafabiog" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/vieirafabiog" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a
+              href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Portfólio
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
