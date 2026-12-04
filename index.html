@@ -337,10 +337,11 @@
                     <p class="project-tagline">Gestão de cargas, ocorrências, viagens e processos operacionais</p>
                     <p class="project-desc">
                       Saiu de planilhas anuais para módulos em AppSheet + Apps Script (reduzindo
-                      ~60% dos e-mails com anexos), passou por um redesenho em Power Apps com 10
-                      listas do SharePoint sem delegação e virou um sistema próprio em React,
-                      Express, PostgreSQL e Docker — somando mais ~20% de redução de e-mails e
-                      migrando a gestão portuária.
+                      ~60% dos e-mails com anexos, com arquivos migrados do Drive para o SharePoint
+                      via Power Automate e relatórios muito mais confiáveis), passou por um
+                      redesenho em Power Apps com 10 listas do SharePoint sem delegação e virou um
+                      sistema próprio em React, Express, PostgreSQL e Docker — somando mais ~20% de
+                      redução de e-mails e migrando a gestão portuária.
                     </p>
                     <div class="tag-list">
                       <span class="tag">React</span>
@@ -350,6 +351,7 @@
                       <span class="tag">Docker</span>
                       <span class="tag">AppSheet</span>
                       <span class="tag">Power Apps</span>
+                      <span class="tag">SharePoint</span>
                     </div>
                     <div class="project-links">
                       <a
@@ -364,7 +366,7 @@
                     </div>
                   </article>
 
-                  <!-- ABS & ACC -->
+                  <!-- ABS & ACC (+ sub-case TruckPag) -->
                   <article class="project-card featured">
                     <div class="project-meta">
                       <span class="project-type">Case Corporativo · Automação</span>
@@ -374,15 +376,31 @@
                     <p class="project-tagline">Abastecimentos, WhatsApp (messagiN) e Acerto de Contas em PDF</p>
                     <p class="project-desc">
                       O ABS centralizou abastecimentos com envio automático de médias no WhatsApp
-                      usando uma API própria em Baileys (messagiN). O ACC cruzou esses dados com os
-                      controles dos gestores para gerar acertos de motoristas em PDF automaticamente
-                      (~60% menos tempo no fechamento).
+                      usando uma API própria em Baileys (messagiN) — além de um protótipo de agente
+                      de IA no n8n. O ACC cruzou tudo com os dados dos gestores gerando acertos em
+                      PDF automaticamente (~60% menos tempo no fechamento).
                     </p>
+                    <div class="subcase-box">
+                      <span class="subcase-kicker">↳ Sub-case · Integração TruckPag × ABS</span>
+                      <p>
+                        Fluxo em n8n conectando a API da TruckPag ao ABS quase em tempo real,
+                        derrubando a digitação manual para menos de 10% (só abastecimentos
+                        internos).
+                      </p>
+                      <a
+                        href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/Integracao-TruckPag-ABS/README.md"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Ver integração TruckPag × ABS ↗
+                      </a>
+                    </div>
                     <div class="tag-list">
                       <span class="tag">AppSheet</span>
                       <span class="tag">Apps Script</span>
-                      <span class="tag">JavaScript</span>
                       <span class="tag">Baileys (messagiN)</span>
+                      <span class="tag">n8n</span>
+                      <span class="tag">APIs REST</span>
                     </div>
                     <div class="project-links">
                       <a
@@ -391,7 +409,7 @@
                         rel="noopener noreferrer"
                         class="link-accent"
                       >
-                        Ver case completo ↗
+                        Ver case ABS &amp; ACC ↗
                       </a>
                       <span class="link-muted">Sistema interno</span>
                     </div>
