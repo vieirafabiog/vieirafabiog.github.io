@@ -1,7 +1,7 @@
 (() => {
   // Filtro de categorias dos projetos
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  const projectCards = document.querySelectorAll('#projects-grid .project-card');
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
