@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>papyrus — GED Self-hosted · Fábio Vieira Gambarini</title>
+    <meta
+      name="description"
+      content="papyrus: Gerenciador Eletrônico de Documentos (GED) self-hosted via Docker Compose com metadados tipados, versões imutáveis (append-only), busca textual, autorizações DENY > ALLOW e múltiplos storages (Local, S3/MinIO e SharePoint)."
+    />
+    <meta name="author" content="Fábio Vieira Gambarini" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://vieirafabiog.github.io/projetos/papyrus/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Fábio Vieira Gambarini" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://vieirafabiog.github.io/projetos/papyrus/" />
+    <meta property="og:title" content="papyrus — Gestão Eletrônica de Documentos (GED) Self-hosted" />
+    <meta
+      property="og:description"
+      content="Metadados tipados, versões imutáveis, múltiplos storages, busca no conteúdo dos arquivos, aprovações e trilha de auditoria."
+    />
+    <meta property="og:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="papyrus — GED Self-hosted" />
+    <meta
+      name="twitter:description"
+      content="Gerenciador Eletrônico de Documentos self-hosted em TypeScript, Fastify 5, React 19, PostgreSQL 16 e Docker."
+    />
+    <meta name="twitter:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "papyrus",
+            "description": "Gerenciador Eletrônico de Documentos (GED) self-hosted com metadados tipados, versões imutáveis, múltiplos storages e busca no conteúdo dos arquivos.",
+            "codeRepository": "https://github.com/vieirafabiog/papyrus",
+            "url": "https://vieirafabiog.github.io/projetos/papyrus/",
+            "version": "1.0.0-rc.1",
+            "programmingLanguage": "TypeScript",
+            "runtimePlatform": "Docker Compose / Node.js / PostgreSQL 16",
+            "author": {
+              "@type": "Person",
+              "name": "Fábio Vieira Gambarini",
+              "url": "https://vieirafabiog.github.io/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://vieirafabiog.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://vieirafabiog.github.io/#projetos" },
+              { "@type": "ListItem", "position": 3, "name": "papyrus", "item": "https://vieirafabiog.github.io/projetos/papyrus/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="nav-inner">
+        <a href="../../" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span>vieirafabiog</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="../../#sobre">Sobre</a>
+          <a href="../../#cases">Cases</a>
+          <a href="../../#projetos" class="active">Projetos</a>
+          <a href="../../#experiencia">Experiência</a>
+          <a href="../../#certificados">Certificados</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="https://www.linkedin.com/in/vieirafabiog" target="_blank" rel="noopener noreferrer" class="nav-ext-link">LinkedIn ↗</a>
+          <a href="https://github.com/vieirafabiog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="doc-hero" id="topo">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Início</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../#projetos">Projetos</a>
+          <span class="breadcrumb-sep">/</span>
+          <span aria-current="page">papyrus</span>
+        </nav>
+
+        <span class="kicker"><strong>Aplicação</strong> GED Self-hosted · v1.0.0-rc.1</span>
+        <h1>papyrus</h1>
+        <p class="doc-lead">
+          Gerenciador Eletrônico de Documentos (GED) self-hosted — metadados tipados, versões
+          imutáveis, múltiplos storages e busca no conteúdo dos arquivos.
+        </p>
+
+        <div class="doc-hero-actions">
+          <a href="https://github.com/vieirafabiog/papyrus" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Código no GitHub ↗
+          </a>
+        </div>
+
+        <dl class="doc-specs">
+          <div class="doc-spec-cell">
+            <dt>Categoria</dt>
+            <dd>Aplicação · GED Self-hosted</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Release</dt>
+            <dd><code>v1.0.0-rc.1</code></dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Stack</dt>
+            <dd>TypeScript, Fastify 5, React 19, PostgreSQL 16, Caddy, Docker Compose</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Storages suportados</dt>
+            <dd>Filesystem Local, S3 / MinIO e SharePoint</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main id="conteudo" class="doc-body">
+      <div class="container">
+        <div class="doc-layout">
+          <aside class="doc-toc" aria-label="Índice da página">
+            <span class="doc-toc-title">Nesta página</span>
+            <nav>
+              <a href="#origem" class="active">Por que criei</a>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#decisoes-tecnicas">Decisões técnicas</a>
+            </nav>
+          </aside>
+
+          <article class="doc-content">
+            <section id="origem" class="doc-section" data-reveal>
+              <h2>Por que criei</h2>
+              <p>
+                Quando documentos corporativos ficam espalhados entre pastas de rede, drives
+                diferentes e anexos de e-mail, encontrar o que se precisa vira trabalho manual: abre
+                arquivo por arquivo, confere se aquela é mesmo a última versão e torce para ninguém
+                ter perdido um vencimento importante.
+              </p>
+              <p>
+                O <strong>papyrus</strong> foi construído para centralizar esse acervo dentro da
+                infraestrutura da própria empresa (<strong>self-hosted</strong>), sem depender de um
+                único local de armazenamento e tratando governança desde a base — com versões que
+                não se sobrescrevem, metadados validados no servidor, fluxo de aprovação humana e
+                trilha de auditoria.
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Antes</span>
+                  <h4>Acervo disperso e sem governança</h4>
+                  <p>
+                    Arquivos espalhados em vários storages, busca limitada ao nome do arquivo,
+                    sobrescrita acidental de versões e nenhum aviso antes de contratos ou certidões
+                    vencerem.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Com o papyrus</span>
+                  <h4>Busca no conteúdo e histórico imutável</h4>
+                  <p>
+                    Acervo organizado em pastas, tags e categorias com metadados tipados, busca no
+                    conteúdo e nos filtros combinados, histórico imutável de versões, aprovações
+                    sequenciais e alertas de vencimento.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="como-funciona" class="doc-section" data-reveal>
+              <h2>Como funciona</h2>
+              <p>
+                O sistema roda como um <strong>monólito modular</strong> em
+                <code>pnpm workspaces</code>, empacotado com Docker Compose atrás de um proxy HTTPS
+                <strong>Caddy</strong>. A API (<code>apps/api</code>) cuida das requisições,
+                autorização e metadados; o worker assíncrono (<code>apps/worker</code>) processa
+                quarentena/antivírus, indexação de texto, vencimentos, checagem de integridade e
+                expurgo físico; e a camada <code>@papyrus/storage-core</code> abstrai onde os
+                binários ficam salvos.
+              </p>
+
+              <div class="arch-diagram" aria-label="Arquitetura modular do papyrus">
+                <div class="arch-diagram-label">
+                  <span>Monólito modular · Docker Compose + Caddy</span>
+                  <span>Web · API · Worker · Storage Core</span>
+                </div>
+                <div class="arch-flow">
+                  <div class="arch-node">
+                    <small>Borda HTTPS</small>
+                    <strong>PWA → Caddy</strong>
+                    <span><code>apps/web</code> em React 19 + MUI via Nginx não-root</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>Núcleo</small>
+                    <strong>API + Worker</strong>
+                    <span>Fastify 5 + Zod e worker de scanner ClamAV, indexação e purga</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node">
+                    <small>Dados</small>
+                    <strong>PostgreSQL 16</strong>
+                    <span>Drizzle ORM, busca textual e <code>audit_events</code> append-only</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>@papyrus/storage-core</small>
+                    <strong>Multi-Storage</strong>
+                    <span>Filesystem Local, S3 / MinIO e SharePoint com cofre AES-256-GCM</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-grid-3">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Descoberta</span>
+                  <h4>Metadados tipados e busca textual</h4>
+                  <p>
+                    Cada categoria define seus campos (<code>TEXT</code>, <code>NUMBER</code>,
+                    <code>DATE</code>, <code>BOOLEAN</code>, <code>SINGLE_SELECT</code>,
+                    <code>MULTI_SELECT</code>). A pesquisa combina filtros no PostgreSQL com
+                    extração e indexação assíncrona do texto dos documentos, respeitando as
+                    permissões do usuário antes mesmo da contagem.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Imutabilidade</span>
+                  <h4>Versões imutáveis e aprovação</h4>
+                  <p>
+                    Upload de revisão nunca apaga o histórico (<em>append-only</em> com checksum
+                    <code>SHA-256</code>), e restaurar cria uma nova versão vigente. Fluxos de
+                    aprovação vinculam cada decisão exatamente ao <code>document_version_id</code>,
+                    junto a controle de vencimentos com janelas de <code>7</code> a <code>90</code>
+                    dias.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Armazenamento</span>
+                  <h4>Múltiplos storages desacoplados</h4>
+                  <p>
+                    Mesmo contrato para <strong>Filesystem Local</strong> (escrita atômica),
+                    <strong>S3 / MinIO</strong> (com URLs pré-assinadas curtas e proteção anti-SSRF)
+                    e <strong>SharePoint</strong>, com roteamento por categoria documental e
+                    pré-visualização inline de PDFs, imagens, TIFF e arquivos Office.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="decisoes-tecnicas" class="doc-section" data-reveal>
+              <h2>Decisões técnicas</h2>
+              <p>
+                Pontos de arquitetura voltados para uso corporativo real, onde vazamento de
+                documento ou perda de histórico não são aceitáveis:
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Controle de acesso</span>
+                  <h4>Autorização granular (<code>DENY &gt; ALLOW</code>)</h4>
+                  <p>
+                    Toda operação passa por checagem <code>action + resource + scope</code>
+                    (<code>GLOBAL</code>, <code>CATEGORY</code>, <code>FOLDER</code>,
+                    <code>DOCUMENT</code>) no servidor, com negação por padrão, herança de pasta e
+                    precedência explícita de bloqueio (<code>DENY</code>).
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Ingestão segura</span>
+                  <h4>Upload em streaming com quarentena</h4>
+                  <p>
+                    Arquivos recebem chaves opacas sem nome original nem PII
+                    (<code>org/.../versions/.../objectId</code>), passam por conferência de MIME por
+                    <em>magic bytes</em>, checksum <code>SHA-256</code> em stream e verificação
+                    opcional no <strong>ClamAV (<code>INSTREAM</code>)</strong> em modo
+                    <em>fail-closed</em>.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Criptografia &amp; Auditoria</span>
+                  <h4>Cofre de segredos e auditoria imutável</h4>
+                  <p>
+                    Senhas com <strong>Argon2id</strong>, sessões <code>HttpOnly</code> com rotação
+                    e CSRF <em>double-submit</em> em tempo constante. Credenciais de storage e SMTP
+                    são cifradas com <strong>AES-256-GCM</strong> (chave mestra externa) e a tabela
+                    <code>audit_events</code> é <em>append-only</em>, sem registrar tokens ou
+                    binários.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Compliance</span>
+                  <h4>Retenção, <em>legal hold</em> e operação previsível</h4>
+                  <p>
+                    Políticas de retenção por categoria com trava de <em>legal hold</em>, lixeira
+                    com janela de restauração, expurgo físico idempotente
+                    (<code>DELETE_PENDING</code>), containers não-root, migrations com advisory lock
+                    e scripts dedicados de backup e restore coordenado.
+                  </p>
+                </div>
+              </div>
+
+              <details class="doc-details">
+                <summary>Ver estrutura do monorepo e suítes de verificação</summary>
+                <div class="doc-details-body">
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span>Monorepo · papyrus/</span>
+                      <button type="button" class="code-copy-btn">Copiar</button>
+                    </div>
+                    <pre><code>papyrus/
+├── apps/
+│   ├── web/                       # SPA/PWA em React 19 + Vite 7 + MUI 7 + TanStack Query (Nginx não-root)
+│   ├── api/                       # Servidor Fastify 5 + Zod (auth, documentos, busca, workflows, preview, links, relatórios)
+│   └── worker/                    # Jobs assíncronos (upload/scanner, indexação de texto, vencimentos, integridade e purga)
+├── packages/
+│   ├── domain/                    # Entidades, máquinas de estado, regras de negócio e portas (sem SDK/framework)
+│   ├── contracts/                 # Schemas Zod compartilhados e contratos HTTP
+│   ├── auth/                      # Argon2id, sessões server-side, papéis e motor de autorização
+│   ├── database/                  # Schema Drizzle ORM, migrations SQL e repositórios com filtro de escopo autorizado
+│   ├── storage-core/              # Contrato StorageProvider, registry e cofre AES-256-GCM
+│   ├── storage-local/             # Storage em filesystem local (escrita atômica, anti path-traversal e sem symlinks)
+│   ├── storage-s3/                # Storage S3 / MinIO (AWS SDK v3 isolado, anti-SSRF e URLs assinadas curtas)
+│   ├── storage-sharepoint/        # Conector de armazenamento para SharePoint
+│   ├── file-processing/           # Magic bytes, SHA-256 em stream, extração de texto e adaptador ClamAV
+│   ├── notifications/             # Notificações internas e entrega SMTP
+│   ├── config/                    # Validação tipada de ambiente e políticas de upload
+│   └── ui/                        # Tema próprio e componentes reutilizáveis
+├── infra/                         # Docker Compose v2 (imagens fixadas), perfil lab (MinIO/ClamAV) e Caddyfile
+└── scripts/                       # Backup/restore coordenado e auditoria automática de dependências/licenças</code></pre>
+                  </div>
+                  <ul class="doc-list">
+                    <li>
+                      <strong>Qualidade automatizada:</strong> Biome (lint/format), TypeScript
+                      <code>strict</code> (<code>noUncheckedIndexedAccess</code> +
+                      <code>exactOptionalPropertyTypes</code>), Vitest (unitários, contrato e
+                      segurança), integração com <strong>Testcontainers</strong> (PostgreSQL 16 e
+                      MinIO reais), testes de operação (ciclo completo de backup/restore),
+                      <strong>Playwright</strong> E2E e benchmark reproduzível de carga.
+                    </li>
+                    <li>
+                      <strong>Sem telemetria externa:</strong> nenhum nome de arquivo, metadado ou
+                      log sai do servidor da organização.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+
+              <nav class="doc-pager" aria-label="Navegação entre projetos">
+                <a href="../data-2-sql/" class="doc-nav-card">
+                  <span>← Projeto anterior</span>
+                  <strong>data-2-sql</strong>
+                </a>
+                <a href="../wapps/" class="doc-nav-card is-next">
+                  <span>Próximo projeto →</span>
+                  <strong>wApps</strong>
+                </a>
+              </nav>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <strong>Fábio Vieira Gambarini</strong>
+            <p>Desenvolvedor de soluções</p>
+          </div>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="../../">Início</a>
+            <a href="../../#cases">Cases</a>
+            <a href="../../#projetos">Projetos</a>
+            <a href="https://github.com/vieirafabiog/papyrus" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>vieirafabiog.github.io/projetos/papyrus/</span>
+          <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../app.js" defer></script>
+  </body>
+</html>

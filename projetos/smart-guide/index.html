@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Guide — Treinamentos Corporativos Self-hosted · Fábio Vieira Gambarini</title>
+    <meta
+      name="description"
+      content="Smart Guide: plataforma self-hosted via Docker Compose para treinamentos corporativos e guias passo a passo com app mobile Expo (QR Code BYOS e offline), exportação PDF e storage plugável."
+    />
+    <meta name="author" content="Fábio Vieira Gambarini" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://vieirafabiog.github.io/projetos/smart-guide/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Fábio Vieira Gambarini" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://vieirafabiog.github.io/projetos/smart-guide/" />
+    <meta property="og:title" content="Smart Guide — Treinamentos Corporativos Self-hosted" />
+    <meta
+      property="og:description"
+      content="Guias passo a passo no navegador e no celular — com modo offline, pareamento por QR Code, exportação em PDF e storage plugável."
+    />
+    <meta property="og:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Smart Guide — Treinamentos Corporativos Self-hosted" />
+    <meta
+      name="twitter:description"
+      content="Plataforma self-hosted de treinamentos corporativos e documentação visual."
+    />
+    <meta name="twitter:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Smart Guide",
+            "description": "Plataforma self-hosted de treinamentos corporativos e documentação visual com modo offline mobile, PDF e storage plugável.",
+            "codeRepository": "https://github.com/vieirafabiog/SmartGuide",
+            "url": "https://vieirafabiog.github.io/projetos/smart-guide/",
+            "programmingLanguage": "TypeScript",
+            "runtimePlatform": "Docker Compose / Node.js / Expo",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Fábio Vieira Gambarini",
+              "url": "https://vieirafabiog.github.io/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://vieirafabiog.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://vieirafabiog.github.io/#projetos" },
+              { "@type": "ListItem", "position": 3, "name": "Smart Guide", "item": "https://vieirafabiog.github.io/projetos/smart-guide/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="nav-inner">
+        <a href="../../" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span>vieirafabiog</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="../../#sobre">Sobre</a>
+          <a href="../../#cases">Cases</a>
+          <a href="../../#projetos" class="active">Projetos</a>
+          <a href="../../#experiencia">Experiência</a>
+          <a href="../../#certificados">Certificados</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="https://www.linkedin.com/in/vieirafabiog" target="_blank" rel="noopener noreferrer" class="nav-ext-link">LinkedIn ↗</a>
+          <a href="https://github.com/vieirafabiog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="doc-hero" id="topo">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Início</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../#projetos">Projetos</a>
+          <span class="breadcrumb-sep">/</span>
+          <span aria-current="page">Smart Guide</span>
+        </nav>
+
+        <span class="kicker"><strong>Aplicação</strong> Self-hosted · MIT · Em desenvolvimento</span>
+        <h1>Smart Guide</h1>
+        <p class="doc-lead">
+          Plataforma self-hosted de treinamentos corporativos e documentação visual — guias passo a
+          passo no navegador e no celular, com modo offline, exportação em PDF e storage plugável.
+        </p>
+
+        <div class="doc-hero-actions">
+          <a href="https://github.com/vieirafabiog/SmartGuide" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Código no GitHub ↗
+          </a>
+        </div>
+
+        <dl class="doc-specs">
+          <div class="doc-spec-cell">
+            <dt>Categoria</dt>
+            <dd>Aplicação · Self-hosted</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Licença</dt>
+            <dd>MIT · Open Source</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Stack</dt>
+            <dd>TypeScript, Fastify 5, Expo (Web/iOS/Android), PostgreSQL 17, Docker Compose</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Idiomas nativos</dt>
+            <dd>Português (<code>pt-BR</code>), English (<code>en</code>), Español (<code>es</code>)</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main id="conteudo" class="doc-body">
+      <div class="container">
+        <div class="doc-layout">
+          <aside class="doc-toc" aria-label="Índice da página">
+            <span class="doc-toc-title">Nesta página</span>
+            <nav>
+              <a href="#origem" class="active">Por que criei</a>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#fluxo">Perfis e fluxo</a>
+              <a href="#decisoes-tecnicas">Decisões técnicas</a>
+            </nav>
+          </aside>
+
+          <article class="doc-content">
+            <section id="origem" class="doc-section" data-reveal>
+              <h2>Por que criei</h2>
+              <p>
+                Em quase toda empresa, o conhecimento operacional acaba espalhado em arquivos Word,
+                PDFs soltos em pastas de rede ou mensagens no WhatsApp. Quando alguém novo entra —
+                ou quando um processo muda — ninguém sabe qual versão é a certa, e boa parte da
+                rotina acaba dependendo de uma única pessoa.
+              </p>
+              <p>
+                O <strong>Smart Guide</strong> nasceu para tirar esses procedimentos de arquivos
+                perdidos e colocar tudo em uma plataforma própria da empresa, rodando no servidor
+                dela (<strong>self-hosted</strong>), fácil de atualizar e acessível tanto no
+                computador quanto no celular — inclusive quando o colaborador está em campo e sem
+                sinal de internet.
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Antes</span>
+                  <h4>Manuais fragmentados</h4>
+                  <p>
+                    Manuais espalhados em Word/PDF, difíceis de achar pelo celular, sem controle de
+                    versão e sem saber quem já estudou o conteúdo.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Com o Smart Guide</span>
+                  <h4>Catálogo centralizado e offline</h4>
+                  <p>
+                    Catálogo centralizado com guias passo a passo (texto, fotos e vídeos), progresso
+                    por etapa, download offline no app mobile e exportação em PDF pronto para
+                    imprimir.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="como-funciona" class="doc-section" data-reveal>
+              <h2>Como funciona</h2>
+              <p>
+                O projeto é um monorepo dividido entre a API (<code>sg-api</code>) e o cliente
+                universal Web/Mobile (<code>sg-web</code>), pensado para subir em uma única máquina
+                com <code>docker compose up -d --build</code>. No servidor, tudo roda em três
+                containers: <strong>PostgreSQL 17</strong>, <strong>Fastify</strong> e
+                <strong>Nginx</strong> (que serve o front-end estático e faz proxy de
+                <code>/api/*</code>, <code>/docs</code> e <code>/health</code> na mesma porta).
+              </p>
+
+              <div class="arch-diagram" aria-label="Arquitetura do monorepo Smart Guide">
+                <div class="arch-diagram-label">
+                  <span>Stack self-hosted (3 containers)</span>
+                  <span>sg-web · sg-api · PostgreSQL + Storage</span>
+                </div>
+                <div class="arch-flow">
+                  <div class="arch-node">
+                    <small>Clientes · Expo</small>
+                    <strong>Web + iOS / Android + ERP</strong>
+                    <span>SPA via Nginx, App BYOS Offline e API Externa (<code>x-api-key</code>)</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>sg-api · Fastify 5</small>
+                    <strong>Auth · Core · Segurança</strong>
+                    <span>Better Auth (SSO/RBAC), etapas, PDF, Magic Bytes e Sanitizer</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node">
+                    <small>Persistência</small>
+                    <strong>PostgreSQL 17 + Drizzle</strong>
+                    <span>Busca <code>pg_trgm</code>, progresso e permissões granulares</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node">
+                    <small>Storage Plugável</small>
+                    <strong>Local · S3 / R2 · Azure · SP</strong>
+                    <span>Fotos e vídeos protegidos por sessão e Range streaming</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-grid-3">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">BYOS Mobile</span>
+                  <h4>Conexão mobile por QR Code</h4>
+                  <p>
+                    O app em Expo segue o modelo <em>Bring Your Own Server</em>: o admin exibe um QR
+                    Code no painel (<code>smartguide://connect?server=...</code>) e o colaborador
+                    conecta o celular direto no servidor da empresa sem digitar URL.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Em campo</span>
+                  <h4>Estudo offline e PDF</h4>
+                  <p>
+                    No celular, o usuário baixa etapas, imagens e vídeos localmente (via
+                    <code>expo-sqlite</code> e <code>expo-file-system</code>) para estudar sem
+                    internet. Qualquer treinamento também exporta um manual em PDF com capa, índice
+                    e fotos.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Infraestrutura</span>
+                  <h4>Storage plugável</h4>
+                  <p>
+                    Trocar onde fotos e vídeos ficam salvos é questão de <code>.env</code>: funciona
+                    com disco local, qualquer bucket <strong>S3</strong> (AWS, MinIO, R2),
+                    <strong>Azure Blob Storage</strong> ou biblioteca do <strong>SharePoint</strong>
+                    via Graph API.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="fluxo" class="doc-section" data-reveal>
+              <h2>Perfis e fluxo de uso</h2>
+              <p>
+                O acesso é controlado em duas camadas: papéis globais na instância e permissões
+                específicas por treinamento (útil quando um guia precisa ficar restrito a um setor).
+              </p>
+
+              <div class="table-scroll">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Perfil</th>
+                      <th>O que faz na plataforma</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Administrador (<code>admin</code>)</strong></td>
+                      <td>
+                        Gerencia usuários, categorias, identidade da instância (nome, logo, QR Code
+                        de pareamento) e chaves da API externa para integração com RH/ERP.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Criador (<code>creator</code>)</strong></td>
+                      <td>
+                        Monta treinamentos com capa, editor rico e etapas ordenáveis com imagens e
+                        vídeos; controla status (<code>Rascunho</code>, <code>Publicado</code>,
+                        <code>Arquivado</code>) e compartilha acesso por pessoa (<code>owner</code>,
+                        <code>editor</code> ou <code>viewer</code>).
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Colaborador (<code>user</code>)</strong></td>
+                      <td>
+                        Busca treinamentos no catálogo, estuda etapa por etapa marcando conclusão,
+                        baixa para uso offline no celular e exporta em PDF quando precisa arquivar
+                        ou imprimir.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                A interface inteira e os guias de uso já nascem com suporte a três idiomas:
+                <strong>Português (<code>pt-BR</code>)</strong>,
+                <strong>English (<code>en</code>)</strong> e
+                <strong>Español (<code>es</code>)</strong>.
+              </p>
+            </section>
+
+            <section id="decisoes-tecnicas" class="doc-section" data-reveal>
+              <h2>Decisões técnicas</h2>
+              <p>
+                Pontos que fizeram diferença na segurança e na facilidade de hospedar a ferramenta
+                dentro da infraestrutura de uma empresa:
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Identidade</span>
+                  <h4>Autenticação flexível e segura</h4>
+                  <p>
+                    Usa <strong>Better Auth</strong> com suporte a e-mail/senha,
+                    <strong>Google SSO</strong> e <strong>Microsoft Entra ID</strong>, além de
+                    cadastro público desabilitado por padrão para uso corporativo. Sessões e papéis
+                    são sempre validados no servidor.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Sanitização</span>
+                  <h4>Upload e conteúdo blindados</h4>
+                  <p>
+                    Arquivos enviados passam por inspeção de <em>magic bytes</em>
+                    (<code>file-type</code>) — bloqueando <code>.svg</code>, HTML e executáveis
+                    mesmo se renomeados. Textos formatados passam por <code>sanitize-html</code> com
+                    allowlist estrita antes de salvar, renderizar e gerar PDF.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Streaming</span>
+                  <h4>Mídia privada com streaming real</h4>
+                  <p>
+                    Por padrão (<code>STORAGE_PUBLIC_MEDIA=false</code>), fotos e vídeos ficam
+                    protegidos atrás de sessão autenticada e URLs assinadas de curta duração, com
+                    suporte a HTTP <code>Range</code> (<code>206 Partial Content</code>) para
+                    avançar vídeos sem travar.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Integrações</span>
+                  <h4>Pronto para integrar com ERP/RH</h4>
+                  <p>
+                    A API externa (<code>/api/v1/ext/*</code>) trabalha com chaves de escopo
+                    limitado (<code>users:read</code>, <code>users:write</code>,
+                    <code>trainings:read</code>), exibidas só uma vez (<code>sg_live_...</code>),
+                    salvas apenas como hash <code>SHA-256</code> e comparadas com
+                    <code>crypto.timingSafeEqual</code>.
+                  </p>
+                </div>
+              </div>
+
+              <details class="doc-details">
+                <summary>Ver estrutura do monorepo e operação em produção</summary>
+                <div class="doc-details-body">
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span>Monorepo · SmartGuide/</span>
+                      <button type="button" class="code-copy-btn">Copiar</button>
+                    </div>
+                    <pre><code>SmartGuide/
+├── sg-api/                    # API REST em Node.js 22 + Fastify 5 + Drizzle ORM
+│   ├── drizzle/               # Migrações SQL (inclui busca com pg_trgm)
+│   ├── src/
+│   │   ├── auth/              # Better Auth, guards RBAC e OAuth mobile
+│   │   ├── modules/           # trainings, steps, attachments, media, progress, permissions, users, api-keys, integrations
+│   │   ├── security/          # api-key (SHA-256), file-validator (magic bytes) e html-sanitizer
+│   │   └── storage/           # Conectores: local, s3, azure e sharepoint
+│   └── test/                  # Suíte automatizada em Vitest (25 arquivos de teste)
+├── sg-web/                    # Cliente universal (Web + iOS + Android) em Expo SDK 57 + Expo Router
+├── docker/
+│   ├── nginx/                 # Proxy reverso e entrega do bundle web em porta única
+│   └── scripts/               # backup-postgres.sh e restore-postgres.sh
+├── docs/                      # Guias de uso e documentação técnica em pt-BR, en e es
+└── docker-compose.yml         # Stack completa (postgres + sg-api + sg-web + perfil opcional s3/MinIO)</code></pre>
+                  </div>
+                  <ul class="doc-list">
+                    <li>
+                      Na inicialização, o <code>sg-api</code> aplica migrações do Drizzle usando
+                      <code>pg_advisory_lock</code> (evitando condição de corrida entre réplicas) e
+                      faz o seed inicial do admin de forma idempotente.
+                    </li>
+                    <li>
+                      A documentação interativa da API fica disponível localmente em
+                      <code>/docs</code> (Swagger UI sem depender de CDN externo).
+                    </li>
+                    <li>
+                      Inclui scripts prontos de backup compactado e restore do PostgreSQL
+                      (<code>docker/scripts/</code>).
+                    </li>
+                  </ul>
+                </div>
+              </details>
+
+              <nav class="doc-pager" aria-label="Navegação entre projetos">
+                <a href="../sheetverse/" class="doc-nav-card">
+                  <span>← Projeto anterior</span>
+                  <strong>SheetVerse</strong>
+                </a>
+                <a href="../data-2-sql/" class="doc-nav-card is-next">
+                  <span>Próximo projeto →</span>
+                  <strong>data-2-sql</strong>
+                </a>
+              </nav>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <strong>Fábio Vieira Gambarini</strong>
+            <p>Desenvolvedor de soluções</p>
+          </div>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="../../">Início</a>
+            <a href="../../#cases">Cases</a>
+            <a href="../../#projetos">Projetos</a>
+            <a href="https://github.com/vieirafabiog/SmartGuide" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>vieirafabiog.github.io/projetos/smart-guide/</span>
+          <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../app.js" defer></script>
+  </body>
+</html>

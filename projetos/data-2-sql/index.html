@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>data-2-sql — Conversor de Dados para Scripts SQL · Fábio Vieira Gambarini</title>
+    <meta
+      name="description"
+      content="data-2-sql: aplicação web em TypeScript e React para converter arquivos CSV, Excel (.xlsx/.xls), JSON e XML em scripts SQL prontos para PostgreSQL, MySQL, SQL Server e Oracle."
+    />
+    <meta name="author" content="Fábio Vieira Gambarini" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://vieirafabiog.github.io/projetos/data-2-sql/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Fábio Vieira Gambarini" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://vieirafabiog.github.io/projetos/data-2-sql/" />
+    <meta property="og:title" content="data-2-sql — Conversor de Dados para SQL" />
+    <meta
+      property="og:description"
+      content="Anexe arquivos CSV, Excel, JSON ou XML, ajuste tipos de colunas e gere scripts SQL para PostgreSQL, MySQL, SQL Server e Oracle direto no navegador."
+    />
+    <meta property="og:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="data-2-sql — Conversor de Dados para SQL" />
+    <meta
+      name="twitter:description"
+      content="Converta arquivos de dados em scripts SQL prontos para os principais bancos relacionais."
+    />
+    <meta name="twitter:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "data-2-sql",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://data-2-sql.web.app/",
+            "description": "Aplicação web para converter arquivos CSV, Excel, JSON e XML em scripts SQL prontos para PostgreSQL, MySQL, SQL Server e Oracle.",
+            "author": {
+              "@type": "Person",
+              "name": "Fábio Vieira Gambarini",
+              "url": "https://vieirafabiog.github.io/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://vieirafabiog.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://vieirafabiog.github.io/#projetos" },
+              { "@type": "ListItem", "position": 3, "name": "data-2-sql", "item": "https://vieirafabiog.github.io/projetos/data-2-sql/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="nav-inner">
+        <a href="../../" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span>vieirafabiog</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="../../#sobre">Sobre</a>
+          <a href="../../#cases">Cases</a>
+          <a href="../../#projetos" class="active">Projetos</a>
+          <a href="../../#experiencia">Experiência</a>
+          <a href="../../#certificados">Certificados</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="https://www.linkedin.com/in/vieirafabiog" target="_blank" rel="noopener noreferrer" class="nav-ext-link">LinkedIn ↗</a>
+          <a href="https://github.com/vieirafabiog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="doc-hero" id="topo">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Início</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../#projetos">Projetos</a>
+          <span class="breadcrumb-sep">/</span>
+          <span aria-current="page">data-2-sql</span>
+        </nav>
+
+        <span class="kicker"><strong>Ferramenta Web</strong> Online · Client-side</span>
+        <h1>data-2-sql</h1>
+        <p class="doc-lead">
+          Conversor de arquivos de dados para scripts SQL — aplicação web criada para evitar
+          trabalho manual na hora de migrar arquivos soltos para banco de dados.
+        </p>
+
+        <div class="doc-hero-actions">
+          <a href="https://data-2-sql.web.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Abrir site oficial ↗
+          </a>
+          <a href="https://github.com/vieirafabiog/data2sql" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Código no GitHub ↗
+          </a>
+        </div>
+
+        <dl class="doc-specs">
+          <div class="doc-spec-cell">
+            <dt>Categoria</dt>
+            <dd>Ferramenta Web · Online</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Entradas suportadas</dt>
+            <dd>CSV, Excel (<code>.xlsx</code>/<code>.xls</code>), JSON e XML</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Dialetos SQL</dt>
+            <dd>PostgreSQL, MySQL, SQL Server e Oracle</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Stack</dt>
+            <dd>TypeScript, React 19, Vite, PapaParse, SheetJS, Fast XML Parser</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main id="conteudo" class="doc-body">
+      <div class="container">
+        <div class="doc-layout">
+          <aside class="doc-toc" aria-label="Índice da página">
+            <span class="doc-toc-title">Nesta página</span>
+            <nav>
+              <a href="#origem" class="active">Por que criei</a>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#dialetos">Formatos e dialetos</a>
+              <a href="#estrutura">Estrutura do código</a>
+            </nav>
+          </aside>
+
+          <article class="doc-content">
+            <section id="origem" class="doc-section" data-reveal>
+              <h2>Por que criei</h2>
+              <p>
+                Converter dados de diferentes formatos para importar manualmente para bancos de
+                dados SQL é uma tarefa repetitiva e propensa a erros de tipagem, escape de aspas e
+                diferenças de sintaxe entre SGBDs.
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">O problema</span>
+                  <h4>Migração manual sujeita a falhas</h4>
+                  <p>
+                    Converter planilhas, CSVs, JSONs e XMLs soltos na mão para scripts SQL prontos
+                    exige limpar datas brasileiras, decimais com vírgula, booleanos e escapes
+                    específicos de cada banco.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">A solução</span>
+                  <h4>Conversão visual direto no navegador</h4>
+                  <p>
+                    Um site onde você pode anexar múltiplos tipos de arquivos de dados, ajustar os
+                    nomes e tipos das colunas e gerar SQL pronto para importar nos principais bancos
+                    relacionais — sem depender de servidor externo.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="como-funciona" class="doc-section" data-reveal>
+              <h2>Como funciona</h2>
+              <p>
+                Todo o processamento roda no navegador do usuário em um pipeline enxuto de três
+                módulos escritos em TypeScript:
+              </p>
+
+              <div class="arch-diagram" aria-label="Pipeline client-side do data-2-sql">
+                <div class="arch-diagram-label">
+                  <span>Pipeline 100% client-side</span>
+                  <span>parsers.ts → dataTransformer.ts → sqlGenerator.ts</span>
+                </div>
+                <div class="arch-flow">
+                  <div class="arch-node">
+                    <small>01 · Parsing</small>
+                    <strong>Leitura multi-formato</strong>
+                    <span>CSV (PapaParse), Excel (SheetJS), JSON e XML</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>02 · Tipagem</small>
+                    <strong>Inferência e conversão</strong>
+                    <span>Deduz tipos SQL, normaliza <code>DD/MM/YYYY</code>, vírgulas e booleanos</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>03 · Geração SQL</small>
+                    <strong>DDL + Inserts</strong>
+                    <span><code>CREATE TABLE</code> + <code>INSERT</code> bulk ou individual por dialeto</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="dialetos" class="doc-section" data-reveal>
+              <h2>Formatos e dialetos suportados</h2>
+
+              <div class="table-scroll">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Dialeto SQL</th>
+                      <th>Escape de identificador</th>
+                      <th>Tipos comuns mapeados</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>PostgreSQL</strong></td>
+                      <td><code>"coluna"</code></td>
+                      <td><code>VARCHAR(255)</code>, <code>TEXT</code>, <code>INTEGER</code>, <code>BIGINT</code>, <code>NUMERIC(10,2)</code>, <code>BOOLEAN</code>, <code>TIMESTAMP</code>, <code>DATE</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>MySQL</strong></td>
+                      <td><code>`coluna`</code></td>
+                      <td><code>VARCHAR(255)</code>, <code>TEXT</code>, <code>INT</code>, <code>BIGINT</code>, <code>DECIMAL(10,2)</code>, <code>TINYINT(1)</code>, <code>DATETIME</code>, <code>DATE</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>SQL Server</strong></td>
+                      <td><code>[coluna]</code></td>
+                      <td><code>VARCHAR(255)</code>, <code>NVARCHAR(MAX)</code>, <code>INT</code>, <code>BIGINT</code>, <code>DECIMAL(10,2)</code>, <code>BIT</code>, <code>DATETIME</code>, <code>DATE</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Oracle</strong></td>
+                      <td><code>"coluna"</code></td>
+                      <td><code>VARCHAR2(255)</code>, <code>CLOB</code>, <code>NUMBER</code>, <code>NUMBER(10,2)</code>, <code>DATE</code>, <code>TIMESTAMP</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="doc-grid-3">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Datas &amp; números</span>
+                  <h4>Normalização inteligente</h4>
+                  <p>
+                    Converte datas no padrão <code>DD/MM/YYYY</code> para ISO SQL, trata números com
+                    vírgula decimal e reconhece variações booleanas (<code>sim</code>,
+                    <code>não</code>, <code>ativo</code>, <code>1/0</code>).
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Modos de escrita</span>
+                  <h4>Bulk ou individual</h4>
+                  <p>
+                    Permite escolher geração de <code>CREATE TABLE</code> opcional, definição de
+                    chave primária e saída em modo <code>bulk</code> ou <code>INSERT</code>
+                    individual.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Privacidade</span>
+                  <h4>Processamento local</h4>
+                  <p>
+                    Os arquivos anexados são analisados e convertidos direto no navegador, sem
+                    enviar os dados da planilha para um backend externo.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="estrutura" class="doc-section" data-reveal>
+              <h2>Estrutura do código</h2>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>Estrutura · data2sql</span>
+                  <button type="button" class="code-copy-btn">Copiar</button>
+                </div>
+                <pre><code>src/
+├── App.tsx                  # Interface interativa de upload, edição de schema e preview SQL
+├── components/
+│   └── Logo.tsx             # Identidade visual da aplicação
+└── lib/
+    ├── parsers.ts           # Parsers para CSV, Excel (.xlsx/.xls), JSON e XML
+    ├── dataTransformer.ts   # Normalização de strings, números, booleanos e datas
+    └── sqlGenerator.ts      # Inferência de tipos e geração SQL (PostgreSQL, MySQL, SQL Server, Oracle)</code></pre>
+              </div>
+
+              <nav class="doc-pager" aria-label="Navegação entre projetos">
+                <a href="../smart-guide/" class="doc-nav-card">
+                  <span>← Projeto anterior</span>
+                  <strong>Smart Guide</strong>
+                </a>
+                <a href="../papyrus/" class="doc-nav-card is-next">
+                  <span>Próximo projeto →</span>
+                  <strong>papyrus</strong>
+                </a>
+              </nav>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <strong>Fábio Vieira Gambarini</strong>
+            <p>Desenvolvedor de soluções</p>
+          </div>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="../../">Início</a>
+            <a href="../../#cases">Cases</a>
+            <a href="../../#projetos">Projetos</a>
+            <a href="https://data-2-sql.web.app/" target="_blank" rel="noopener noreferrer">Site Oficial ↗</a>
+            <a href="https://github.com/vieirafabiog/data2sql" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>vieirafabiog.github.io/projetos/data-2-sql/</span>
+          <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../app.js" defer></script>
+  </body>
+</html>

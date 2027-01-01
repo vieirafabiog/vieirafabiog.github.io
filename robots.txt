@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vieirafabiog.github.io/sitemap.xml

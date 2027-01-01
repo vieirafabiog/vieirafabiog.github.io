@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bib (bib-browser) — Browser-in-Browser Headless · Fábio Vieira Gambarini</title>
+    <meta
+      name="description"
+      content="bib (bib-browser): biblioteca open source headless de browser-in-browser que transmite DOM e CSS vivos via WebSocket em vez de vídeo, incorporando sites com X-Frame-Options: DENY e CSP."
+    />
+    <meta name="author" content="Fábio Vieira Gambarini" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://vieirafabiog.github.io/projetos/bib/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Fábio Vieira Gambarini" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://vieirafabiog.github.io/projetos/bib/" />
+    <meta property="og:title" content="bib (bib-browser) — Browser-in-Browser Headless" />
+    <meta
+      property="og:description"
+      content="Biblioteca open source publicada no npm que transmite DOM e CSS vivos via WebSocket com 0 B/s parado, sessão portável em JSON e streaming adaptativo para canvas RDP/VDI."
+    />
+    <meta property="og:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="bib (bib-browser) — Browser-in-Browser Headless" />
+    <meta
+      name="twitter:description"
+      content="Incorporando sites que bloqueiam iframe sem streaming pesado de vídeo."
+    />
+    <meta name="twitter:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "bib (bib-browser)",
+            "description": "Biblioteca headless de browser-in-browser que faz streaming de DOM e CSS via WebSocket em vez de vídeo.",
+            "codeRepository": "https://github.com/vieirafabiog/bib",
+            "url": "https://vieirafabiog.github.io/projetos/bib/",
+            "programmingLanguage": ["TypeScript", "JavaScript"],
+            "runtimePlatform": "Node.js",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": {
+              "@type": "Person",
+              "name": "Fábio Vieira Gambarini",
+              "url": "https://vieirafabiog.github.io/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://vieirafabiog.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://vieirafabiog.github.io/#projetos" },
+              { "@type": "ListItem", "position": 3, "name": "bib (bib-browser)", "item": "https://vieirafabiog.github.io/projetos/bib/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="nav-inner">
+        <a href="../../" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span>vieirafabiog</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="../../#sobre">Sobre</a>
+          <a href="../../#cases">Cases</a>
+          <a href="../../#projetos" class="active">Projetos</a>
+          <a href="../../#experiencia">Experiência</a>
+          <a href="../../#certificados">Certificados</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="https://www.linkedin.com/in/vieirafabiog" target="_blank" rel="noopener noreferrer" class="nav-ext-link">LinkedIn ↗</a>
+          <a href="https://github.com/vieirafabiog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="doc-hero" id="topo">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Início</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../#projetos">Projetos</a>
+          <span class="breadcrumb-sep">/</span>
+          <span aria-current="page">bib</span>
+        </nav>
+
+        <span class="kicker"><strong>Biblioteca</strong> Open Source · npm · MIT</span>
+        <h1>bib (bib-browser)</h1>
+        <p class="doc-lead">
+          Biblioteca headless de browser-in-browser (streaming de DOM e CSS via WebSocket) —
+          incorporando sites que bloqueiam <code>iframe</code> sem streaming pesado de vídeo.
+        </p>
+
+        <div class="doc-hero-actions">
+          <a href="https://vieirafabiog.github.io/bib/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Site &amp; Documentação ↗
+          </a>
+          <a href="https://www.npmjs.com/package/bib-browser" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Pacote no npm ↗
+          </a>
+          <a href="https://github.com/vieirafabiog/bib" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Código no GitHub ↗
+          </a>
+        </div>
+
+        <dl class="doc-specs">
+          <div class="doc-spec-cell">
+            <dt>Pacote npm</dt>
+            <dd><code>bib-browser</code></dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Licença</dt>
+            <dd>MIT · Open Source</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Stack</dt>
+            <dd>TypeScript, Node.js, React, Playwright, WebSocket (RFC 6455), WebRTC</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Tráfego ocioso</dt>
+            <dd><code>0 B/s</code> · ~50–80 MB RAM (Low-RAM)</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main id="conteudo" class="doc-body">
+      <div class="container">
+        <div class="doc-layout">
+          <aside class="doc-toc" aria-label="Índice da página">
+            <span class="doc-toc-title">Nesta página</span>
+            <nav>
+              <a href="#origem" class="active">Por que criei</a>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#na-pratica">Na prática</a>
+              <a href="#decisoes-tecnicas">Decisões técnicas</a>
+            </nav>
+          </aside>
+
+          <article class="doc-content">
+            <section id="origem" class="doc-section" data-reveal>
+              <h2>Por que criei</h2>
+              <p>
+                Quem já precisou incorporar sistemas externos ou portais corporativos dentro de uma
+                intranet própria esbarra quase sempre nas mesmas três barreiras:
+              </p>
+
+              <div class="table-scroll">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Abordagem</th>
+                      <th>O que funciona bem</th>
+                      <th>Onde trava</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong><code>&lt;iframe&gt;</code> convencional</strong></td>
+                      <td>Zero infra no backend e renderização nativa.</td>
+                      <td>
+                        Bloqueado pela maioria dos sites com <code>X-Frame-Options: DENY</code> ou
+                        <code>CSP: frame-ancestors 'none'</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Proxy reverso com reescrita de URL</strong></td>
+                      <td>Tenta burlar o bloqueio servindo o site no seu domínio.</td>
+                      <td>
+                        Quebra fluxos modernos ligados ao domínio real: reCAPTCHA, SAML/OIDC
+                        (Microsoft Entra ID, Okta), SPAs e cookies <code>SameSite</code>.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Navegador remoto por vídeo / WebRTC</strong></td>
+                      <td>Funciona com praticamente qualquer site.</td>
+                      <td>
+                        Consome muita CPU/GPU para codificar vídeo, gasta 1,5–4 Mbps contínuos por
+                        usuário e deixa texto borrado em telas HiDPI.
+                      </td>
+                    </tr>
+                    <tr class="is-highlight">
+                      <td><strong><code>bib</code> (DOM + CSS via WebSocket)</strong></td>
+                      <td>
+                        Site roda no <strong>domínio real</strong> no servidor, mas o cliente recebe
+                        <strong>HTML e CSS nativos</strong> sob demanda.
+                      </td>
+                      <td>
+                        <code>0 B/s</code> quando a página está parada, texto nítido em qualquer
+                        DPI, sem codificação de vídeo e 2–3x menos RAM por sessão.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                A biblioteca nasceu intencionalmente <strong>crua e headless</strong>: no front-end,
+                <code>&lt;BibViewport /&gt;</code> renderiza apenas uma caixa vazia sem barra de
+                endereço ou rótulos prontos; no back-end, <code>createBibServer()</code> se acopla a
+                qualquer servidor HTTP Node.js sem impor framework, banco ou tela de login.
+              </p>
+            </section>
+
+            <section id="como-funciona" class="doc-section" data-reveal>
+              <h2>Como funciona</h2>
+              <p>
+                O <code>bib-browser/server</code> abre a página alvo em um
+                <code>BrowserContext</code> isolado do Chromium (via Playwright) para que cookies,
+                SSO e scripts executem normalmente no domínio real. Um <code>MutationObserver</code>
+                serializa apenas a estrutura viva de DOM e CSSOM — com chaves persistentes
+                <code>data-bib-id</code> — e transmite via WebSocket para o cliente, que faz
+                <em>morphing</em> incremental sem recarregar imagens nem perder foco de inputs.
+              </p>
+
+              <div class="arch-diagram" aria-label="Arquitetura de streaming do bib-browser">
+                <div class="arch-diagram-label">
+                  <span>Arquitetura bidirecional</span>
+                  <span>Client ↔ Node.js Server ↔ Site Alvo</span>
+                </div>
+                <div class="arch-flow">
+                  <div class="arch-node">
+                    <small>Navegador do Usuário</small>
+                    <strong>Viewport + Event Bridge</strong>
+                    <span>DOM Morph por chave, Head Reconciler e eventos (click, teclado, scroll)</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">⇄</div>
+                  <div class="arch-node is-core">
+                    <small>Servidor Node.js</small>
+                    <strong>WS RFC 6455 + Asset Proxy</strong>
+                    <span><code>/__bib_ws__</code>, proxy autenticado <code>/__bib_asset__</code> e Session Manager</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">⇄</div>
+                  <div class="arch-node is-core">
+                    <small>Playwright</small>
+                    <strong>Chromium Isolado</strong>
+                    <span>BrowserContext por sessão, MutationObserver e serializador DOM/CSS</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">⇄</div>
+                  <div class="arch-node">
+                    <small>Domínio Real</small>
+                    <strong>Site Alvo</strong>
+                    <span>Google, ERP, SSO, Intranet com HTTPS real e cookies nativos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-grid-3">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Eficiência</span>
+                  <h4>Performance e qualidade nativa</h4>
+                  <p>
+                    Tráfego zero (<code>0 B/s</code>) quando ocioso, patches de ~3–15 KB em
+                    interações, texto renderizado no DPI nativo do navegador do usuário e ~50–80 MB
+                    de RAM por sessão no modo Low-RAM.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Estado</span>
+                  <h4>Sessão portável (<code>PortableUserContext</code>)</h4>
+                  <p>
+                    Exporta e restaura cookies (inclusive <code>HttpOnly</code>,
+                    <code>Secure</code> e <code>SameSite</code>), <code>localStorage</code> e
+                    <code>sessionStorage</code> em JSON simples para salvar por usuário na sua base.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Produção</span>
+                  <h4>Pronto para portais reais</h4>
+                  <p>
+                    Captura redirecionamentos de nova guia e popups OAuth na mesma tela
+                    (<code>popupPolicy</code>), faz reconexão automática com <em>grace window</em> e
+                    ativa streaming adaptativo em 4 camadas apenas quando há um
+                    <code>&lt;canvas&gt;</code> remoto (RDP/VDI).
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="na-pratica" class="doc-section" data-reveal>
+              <h2>Na prática</h2>
+              <p>
+                Com poucas linhas, você acopla o motor ao seu servidor Node.js e renderiza a viewport
+                onde quiser no React (ou em JavaScript puro com <code>BibClient</code>):
+              </p>
+
+              <h3>1. Back-end (<code>bib-browser/server</code>)</h3>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>TypeScript · server.ts</span>
+                  <button type="button" class="code-copy-btn">Copiar</button>
+                </div>
+                <pre><code>import http from 'node:http';
+import express from 'express';
+import { createBibServer } from 'bib-browser/server';
+
+const app = express();
+const server = http.createServer(app);
+const bib = createBibServer();
+
+bib.attach(server);
+server.listen(3001);</code></pre>
+              </div>
+
+              <h3>2. Front-end (<code>bib-browser/react</code>)</h3>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>TSX · PortalEmbutido.tsx</span>
+                  <button type="button" class="code-copy-btn">Copiar</button>
+                </div>
+                <pre><code>import { BibViewport } from 'bib-browser/react';
+
+export function PortalEmbutido() {
+  return (
+    &lt;div style={{ width: '100vw', height: '100vh' }}&gt;
+      &lt;BibViewport
+        endpoint="ws://localhost:3001/__bib_ws__"
+        url="https://portal.empresa.com.br/"
+        popupPolicy="same-page"
+        streamMode="auto"
+      /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+              </div>
+
+              <details class="doc-details">
+                <summary>Ver recursos completos expostos pela biblioteca</summary>
+                <div class="doc-details-body">
+                  <ul class="doc-list">
+                    <li>
+                      <strong>Streaming de DOM e CSS sem flicker:</strong> reconciliação incremental
+                      de <code>&lt;head&gt;</code> por chave <code>data-bib-sk</code> e morphing de
+                      <code>&lt;body&gt;</code> por <code>data-bib-id</code>, preservando foco,
+                      cursor, scroll e <code>&lt;iframe&gt;</code> aninhados (inclusive
+                      micro-frontends em 3 níveis e Shadow DOM aberto).
+                    </li>
+                    <li>
+                      <strong>Popups e logins em nova guia (<code>popupPolicy</code>):</strong>
+                      suporte a <code>target="_blank"</code>,
+                      <code>&lt;form method="POST" target="_blank"&gt;</code>, redirecionamentos
+                      <code>about:blank</code> e popups OAuth que fecham sozinhos devolvendo foco ao
+                      <code>window.opener</code>.
+                    </li>
+                    <li>
+                      <strong>Cascata adaptativa em 4 camadas para <code>&lt;canvas&gt;</code> (RDP / VDI / Guacamole):</strong>
+                      páginas comuns ficam em <code>dom</code> (<code>0</code> vídeo); páginas com
+                      <code>&lt;canvas&gt;</code> de desktop remoto escalam automaticamente entre
+                      <code>native-iframe</code> (opt-in 100% cliente), <code>server-webrtc</code>
+                      (WebRTC direto do Chromium) e <code>server-canvas</code> (WebP/GPU via
+                      WebSocket), com mouse, botão direito, scroll e teclado completo.
+                    </li>
+                    <li>
+                      <strong>Tema escuro por página sem custo no servidor:</strong> emulação de
+                      <code>prefers-color-scheme</code> (<code>colorScheme</code>), filtro
+                      client-side instantâneo (<code>forceDark</code>) e acesso ao documento
+                      espelhado via <code>getDocument()</code> para plugar <code>darkreader</code> em
+                      abas específicas (com preservação automática de atributos
+                      <code>data-darkreader-*</code>).
+                    </li>
+                    <li>
+                      <strong>Tolerância a quedas de rede:</strong> heartbeat <code>ping</code>/<code>pong</code>,
+                      reconexão com backoff exponencial e <em>grace window</em> configurável no
+                      servidor (<code>disconnectGraceMs</code>), retomando o contexto exato sem
+                      perder formulários abertos.
+                    </li>
+                    <li>
+                      <strong>Hooks de segurança e produção:</strong> <code>authorizeUpgrade</code>
+                      (JWT/sessão), <code>validateUrl</code> (anti-SSRF/allowlist),
+                      <code>resolveInitialContext</code>, <code>onPopup</code>,
+                      <code>shouldOffloadStream</code> e <code>onSessionEvent</code>.
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </section>
+
+            <section id="decisoes-tecnicas" class="doc-section" data-reveal>
+              <h2>Decisões técnicas</h2>
+              <p>
+                Pontos que mantiveram a biblioteca leve, isolada e fácil de integrar em qualquer
+                stack:
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Runtime enxuto</span>
+                  <h4>Zero dependências pesadas de runtime</h4>
+                  <p>
+                    O framing WebSocket (<strong>RFC 6455</strong>), o reescritor de URLs CSS, o
+                    morpher de DOM e o cliente browser foram escritos em TypeScript puro.
+                    <code>playwright-core</code> e <code>react</code> são <em>peer dependencies</em>
+                    opcionais, isoladas por subpath.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Memória</span>
+                  <h4>Modo Low-RAM no servidor</h4>
+                  <p>
+                    Com <code>blockServerMedia: true</code> (padrão), o Chromium no servidor pula
+                    fontes/vídeos e responde imagens HTTP com um PNG 1x1 de 68 bytes, enquanto o
+                    navegador do usuário baixa os assets reais pelo proxy autenticado
+                    <code>/__bib_asset__</code>.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Segurança</span>
+                  <h4>Isolamento real entre sessões e host</h4>
+                  <p>
+                    Cada usuário roda em seu próprio <code>BrowserContext</code> isolado. No
+                    cliente, o documento espelhado remove <code>&lt;script&gt;</code>,
+                    <code>on*</code> e CSPs antes do morphing, impedindo que scripts de terceiros
+                    executem na origem do seu app.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Chrome DevTools Protocol</span>
+                  <h4>Unblocker de subframes via CDP</h4>
+                  <p>
+                    Subframes aninhados bloqueados por <code>X-Frame-Options</code> ou
+                    <code>CSP: frame-ancestors</code> são destravados no estágio de resposta via
+                    Chrome DevTools Protocol (<code>Fetch.enable</code>), preservando
+                    redirecionamentos 3xx e múltiplos <code>Set-Cookie</code> nativos.
+                  </p>
+                </div>
+              </div>
+
+              <details class="doc-details">
+                <summary>Ver subpaths do pacote e suíte de testes</summary>
+                <div class="doc-details-body">
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span>Estrutura do pacote · bib-browser</span>
+                      <button type="button" class="code-copy-btn">Copiar</button>
+                    </div>
+                    <pre><code>bib-browser/
+├── bib-browser            # Re-exporta protocol + client (seguro para qualquer bundler browser)
+├── bib-browser/protocol   # Contratos de mensagem, schema e helpers de PortableUserContext
+├── bib-browser/server     # createBibServer, Asset Proxy, RFC 6455 WS, SessionManager e BrowserPool
+├── bib-browser/client     # BibClient, domMorph (reconcileHeadStyles, morphChildren, morphNode) e eventBridge
+└── bib-browser/react      # &lt;BibViewport /&gt; (caixa crua) e hook useBib()</code></pre>
+                  </div>
+                  <p>
+                    <strong>Qualidade e CI:</strong> build dual ESM + CJS + <code>.d.ts</code> via
+                    <code>tsup</code>, TypeScript <code>strict</code>, 20 testes unitários em
+                    <strong>Vitest</strong> (protocolo, servidor, cliente e React) e 11 cenários E2E
+                    automatizados em <strong>Playwright</strong> rodando no GitHub Actions (Node 20
+                    e 22), além de deploy automático do site de documentação via GitHub Pages.
+                  </p>
+                </div>
+              </details>
+
+              <nav class="doc-pager" aria-label="Navegação entre projetos">
+                <a href="../../cases/truckpag-abs/" class="doc-nav-card">
+                  <span>← Anterior</span>
+                  <strong>Integração TruckPag × ABS</strong>
+                </a>
+                <a href="../d1sheet/" class="doc-nav-card is-next">
+                  <span>Próximo projeto →</span>
+                  <strong>D1Sheet</strong>
+                </a>
+              </nav>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <strong>Fábio Vieira Gambarini</strong>
+            <p>Desenvolvedor de soluções</p>
+          </div>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="../../">Início</a>
+            <a href="../../#cases">Cases</a>
+            <a href="../../#projetos">Projetos</a>
+            <a href="https://github.com/vieirafabiog/bib" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
+            <a href="https://www.npmjs.com/package/bib-browser" target="_blank" rel="noopener noreferrer">npm ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>vieirafabiog.github.io/projetos/bib/</span>
+          <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../app.js" defer></script>
+  </body>
+</html>

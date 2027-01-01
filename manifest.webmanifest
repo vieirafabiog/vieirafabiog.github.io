@@ -1,0 +1,17 @@
+{
+  "name": "Fábio Vieira Gambarini — Portfólio",
+  "short_name": "vieirafabiog",
+  "description": "Portfólio de Fábio Vieira Gambarini — Desenvolvedor de soluções, cases corporativos e projetos open source.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

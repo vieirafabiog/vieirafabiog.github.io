@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SheetVerse — Proxy OData v4 para AppSheet e Dataverse · Fábio Vieira Gambarini</title>
+    <meta
+      name="description"
+      content="SheetVerse: proxy reverso OData v4 serverless em Cloudflare Workers entre Google AppSheet e Microsoft Dataverse, com cache OAuth 2.0 (Entra ID), filtro de $metadata de 30 MB+ e schema virtual em Cloudflare KV."
+    />
+    <meta name="author" content="Fábio Vieira Gambarini" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#070709" />
+    <link rel="canonical" href="https://vieirafabiog.github.io/projetos/sheetverse/" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Fábio Vieira Gambarini" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://vieirafabiog.github.io/projetos/sheetverse/" />
+    <meta property="og:title" content="SheetVerse — AppSheet + Microsoft Dataverse" />
+    <meta
+      property="og:description"
+      content="Proxy serverless em Cloudflare Workers que intermedeia OAuth 2.0, filtra o XML $metadata de 30 MB+ do Dataverse e virtualiza colunas via Cloudflare KV."
+    />
+    <meta property="og:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SheetVerse — Proxy OData v4 para AppSheet e Dataverse" />
+    <meta
+      name="twitter:description"
+      content="Ponte serverless entre Google AppSheet e Microsoft Dataverse em JavaScript puro na edge."
+    />
+    <meta name="twitter:image" content="https://vieirafabiog.github.io/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "SheetVerse",
+            "description": "Proxy reverso OData v4 em Cloudflare Workers que faz a ponte entre Google AppSheet e Microsoft Dataverse.",
+            "codeRepository": "https://github.com/vieirafabiog/SheetVerse",
+            "url": "https://vieirafabiog.github.io/projetos/sheetverse/",
+            "programmingLanguage": "JavaScript",
+            "runtimePlatform": "Cloudflare Workers",
+            "author": {
+              "@type": "Person",
+              "name": "Fábio Vieira Gambarini",
+              "url": "https://vieirafabiog.github.io/"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://vieirafabiog.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "https://vieirafabiog.github.io/#projetos" },
+              { "@type": "ListItem", "position": 3, "name": "SheetVerse", "item": "https://vieirafabiog.github.io/projetos/sheetverse/" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="doc-page">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+
+    <nav class="navbar" aria-label="Navegação principal">
+      <div class="nav-inner">
+        <a href="../../" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span>vieirafabiog</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="../../#sobre">Sobre</a>
+          <a href="../../#cases">Cases</a>
+          <a href="../../#projetos" class="active">Projetos</a>
+          <a href="../../#experiencia">Experiência</a>
+          <a href="../../#certificados">Certificados</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="https://www.linkedin.com/in/vieirafabiog" target="_blank" rel="noopener noreferrer" class="nav-ext-link">LinkedIn ↗</a>
+          <a href="https://github.com/vieirafabiog" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub</a>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="doc-hero" id="topo">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">Início</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../#projetos">Projetos</a>
+          <span class="breadcrumb-sep">/</span>
+          <span aria-current="page">SheetVerse</span>
+        </nav>
+
+        <span class="kicker"><strong>Integração</strong> Open Source · Produção</span>
+        <h1>SheetVerse</h1>
+        <p class="doc-lead">
+          Proxy reverso OData v4 para Google AppSheet + Microsoft Dataverse — rodando em JavaScript
+          puro na edge da Cloudflare Workers.
+        </p>
+
+        <div class="doc-hero-actions">
+          <a href="https://github.com/vieirafabiog/SheetVerse" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Código no GitHub ↗
+          </a>
+        </div>
+
+        <dl class="doc-specs">
+          <div class="doc-spec-cell">
+            <dt>Categoria</dt>
+            <dd>Integração · Proxy OData v4</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Status</dt>
+            <dd>Produção · Open Source</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Stack</dt>
+            <dd>JavaScript, Cloudflare Workers, Cloudflare KV, OData v4</dd>
+          </div>
+          <div class="doc-spec-cell">
+            <dt>Ecossistemas</dt>
+            <dd>Google AppSheet ↔ Microsoft Dataverse / Entra ID</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main id="conteudo" class="doc-body">
+      <div class="container">
+        <div class="doc-layout">
+          <aside class="doc-toc" aria-label="Índice da página">
+            <span class="doc-toc-title">Nesta página</span>
+            <nav>
+              <a href="#origem" class="active">Por que criei</a>
+              <a href="#como-funciona">Como funciona</a>
+              <a href="#na-pratica">Na prática</a>
+              <a href="#decisoes-tecnicas">Decisões técnicas</a>
+            </nav>
+          </aside>
+
+          <article class="doc-content">
+            <section id="origem" class="doc-section" data-reveal>
+              <h2>Por que criei</h2>
+              <p>
+                Tentar ligar o <strong>Google AppSheet</strong> direto no
+                <strong>Microsoft Dataverse</strong> (Power Platform / Dynamics 365) pelo conector
+                OData costuma travar em três pontos logo de cara:
+              </p>
+
+              <div class="table-scroll">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th>Gargalo na conexão direta</th>
+                      <th>O que acontece sem o proxy</th>
+                      <th>O que o SheetVerse resolve</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Autenticação OAuth 2.0 (Entra ID)</strong></td>
+                      <td>
+                        O Dataverse exige fluxo OAuth com credenciais de aplicação no Azure;
+                        configurar isso direto no AppSheet complica e expõe a complexidade no
+                        cliente.
+                      </td>
+                      <td>
+                        O AppSheet fala <strong>Basic Auth</strong> simples com o Worker; o proxy
+                        negocia e renova o Bearer Token no Microsoft Entra ID por trás dos panos.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Metadados gigantes (<code>$metadata</code>)</strong></td>
+                      <td>
+                        O XML de metadados do Dataverse passa fácil de 30 MB com centenas de tabelas
+                        internas. O AppSheet congela, estoura timeout ou fica muito lento.
+                      </td>
+                      <td>
+                        Intercepta o XML em tempo real, remove tabelas não autorizadas e colunas de
+                        sistema, e devolve só poucos KB com o que o app usa.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Prefixos e incompatibilidades</strong></td>
+                      <td>
+                        Nomes técnicos como <code>cr123_my_custom_tables</code>, GUIDs entre aspas
+                        que geram <code>400 Bad Request</code> e <code>PATCH</code>/<code>DELETE</code>
+                        rejeitados sem <code>If-Match</code>.
+                      </td>
+                      <td>
+                        Virtualiza nomes de colunas via <code>schema.json</code> no KV, limpa GUIDs
+                        automaticamente e injeta os headers que o Dataverse exige.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                A ideia começou como um servidor Node.js com Express, mas foi migrada para
+                <strong>Cloudflare Workers</strong> para rodar sem servidor ligado 24/7, com custo
+                zero no plano gratuito (100 mil requisições/dia) e latência menor na comunicação com
+                os servidores do AppSheet.
+              </p>
+            </section>
+
+            <section id="como-funciona" class="doc-section" data-reveal>
+              <h2>Como funciona</h2>
+              <p>
+                O SheetVerse fica no meio do caminho traduzindo autenticação, metadados, URLs,
+                payloads JSON e links de paginação nos dois sentidos.
+              </p>
+
+              <div class="arch-diagram" aria-label="Fluxo do proxy SheetVerse">
+                <div class="arch-diagram-label">
+                  <span>Mediação bidirecional na edge</span>
+                  <span>AppSheet ↔ Worker ↔ Dataverse</span>
+                </div>
+                <div class="arch-flow">
+                  <div class="arch-node">
+                    <small>Cliente</small>
+                    <strong>Google AppSheet</strong>
+                    <span>HTTPS com Basic Auth simples e nomes amigáveis</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>Cloudflare Worker</small>
+                    <strong>Auth + Cache OAuth</strong>
+                    <span>Valida Basic Auth e renova token no Microsoft Entra ID</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node is-core">
+                    <small>Transformação</small>
+                    <strong>$metadata + Schema KV</strong>
+                    <span>Enxuga XML de 30 MB+ e traduz URL/JSON + paginação</span>
+                  </div>
+                  <div class="arch-arrow" aria-hidden="true">→</div>
+                  <div class="arch-node">
+                    <small>Origem</small>
+                    <strong>Microsoft Dataverse</strong>
+                    <span>Bearer Token OData v4 com headers nativos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="doc-grid-3">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">XML Streaming</span>
+                  <h4>Filtro de <code>$metadata</code> em tempo real</h4>
+                  <p>
+                    Varre o XML do Dataverse, identifica quais <code>EntityTypes</code> pertencem
+                    aos <code>EntitySets</code> liberados no schema e corta todo o resto antes de
+                    devolver ao AppSheet.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Configuração</span>
+                  <h4>Schema virtual no Cloudflare KV</h4>
+                  <p>
+                    Um <code>schema.json</code> define quais tabelas ficam visíveis e qual
+                    <code>displayName</code> cada coluna assume. Se preferir expor tudo como está, o
+                    proxy entra sozinho em modo <strong>Pass-Through</strong>.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Mapeamento</span>
+                  <h4>Tradução nos dois sentidos</h4>
+                  <p>
+                    Converte nomes amigáveis para nomes técnicos do Dataverse em
+                    <code>$select</code>, <code>$filter</code>, <code>POST</code> e
+                    <code>PATCH</code>, e devolve o JSON já mapeado para o AppSheet — com
+                    <code>@odata.nextLink</code> reescrito para o proxy.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section id="na-pratica" class="doc-section" data-reveal>
+              <h2>Na prática: schema virtual e limpeza de requisições</h2>
+              <p>
+                No <code>schema.json</code> (armazenado no KV <code>SHEETVERSE_CONFIG</code>), você
+                escolhe só o que o app precisa enxergar:
+              </p>
+
+              <div class="code-block">
+                <div class="code-head">
+                  <span>JSON · schema.json (Cloudflare KV)</span>
+                  <button type="button" class="code-copy-btn">Copiar</button>
+                </div>
+                <pre><code>[
+  {
+    "table": "cr123_my_custom_tables",
+    "columns": [
+      { "name": "cr123_mycustomtableid", "displayName": "id" },
+      { "name": "cr123_price", "displayName": "price" },
+      { "name": "cr123_date", "displayName": "date" }
+    ]
+  }
+]</code></pre>
+              </div>
+
+              <p>
+                Quando o AppSheet faz uma chamada usando os nomes limpos — e enviando GUIDs com
+                aspas, comportamento comum do conector OData dele — o Worker traduz tudo antes de
+                bater no Dataverse:
+              </p>
+
+              <h3>1. O que chega do AppSheet</h3>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>HTTP · Entrada AppSheet</span>
+                  <button type="button" class="code-copy-btn">Copiar</button>
+                </div>
+                <pre><code>GET /api/data/v9.2/cr123_my_custom_tables(id='a1b2c3d4-e5f6-7890-abcd-ef1234567890')?$select=id,price,date
+Authorization: Basic &lt;appsheet-user-pass&gt;</code></pre>
+              </div>
+
+              <h3>2. O que o SheetVerse encaminha ao Dataverse</h3>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>HTTP · Saída Dataverse</span>
+                  <button type="button" class="code-copy-btn">Copiar</button>
+                </div>
+                <pre><code>GET https://&lt;sua-org&gt;.api.crm.dynamics.com/api/data/v9.2/cr123_my_custom_tables(a1b2c3d4-e5f6-7890-abcd-ef1234567890)?$select=cr123_mycustomtableid,cr123_price,cr123_date
+Authorization: Bearer &lt;token-entra-id-em-cache&gt;
+OData-Version: 4.0
+Prefer: odata.maxpagesize=4000</code></pre>
+              </div>
+
+              <p>
+                Na volta, cada registro retornado pelo Dataverse tem as chaves remapeadas de
+                <code>cr123_*</code> para <code>id</code>, <code>price</code> e <code>date</code>, e
+                qualquer <code>@odata.nextLink</code> é reescrito para o endereço do Worker,
+                garantindo que as páginas seguintes também passem pelo proxy autenticado.
+              </p>
+
+              <details class="doc-details">
+                <summary>Ver ajustes automáticos que o proxy faz entre AppSheet e Dataverse</summary>
+                <div class="doc-details-body">
+                  <div class="table-scroll">
+                    <table class="doc-table">
+                      <thead>
+                        <tr>
+                          <th>Situação</th>
+                          <th>O que quebra sem tratamento</th>
+                          <th>O que o SheetVerse faz</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>GUID com aspas no path ou filtro</td>
+                          <td>AppSheet envia <code>(id='guid')</code> ou <code>'guid'</code> no <code>$filter</code> e o Dataverse responde <code>400 Bad Request</code>.</td>
+                          <td>Remove nome de chave opcional e aspas simples ao redor de GUIDs válidos antes do encaminhamento.</td>
+                        </tr>
+                        <tr>
+                          <td>Atualização e exclusão (<code>PATCH</code>/<code>DELETE</code>)</td>
+                          <td>Dataverse exige controle de concorrência otimista e retorna <code>412 Precondition Failed</code>.</td>
+                          <td>Injeta <code>If-Match: *</code> automaticamente quando o cliente não envia o header.</td>
+                        </tr>
+                        <tr>
+                          <td>Paginação em tabelas grandes</td>
+                          <td><code>@odata.nextLink</code> aponta direto para <code>*.crm.dynamics.com</code>, onde o AppSheet não tem Bearer Token.</td>
+                          <td>Aplica <code>Prefer: odata.maxpagesize</code> configurável e reescreve a origem de <code>@odata.nextLink</code> para o Worker.</td>
+                        </tr>
+                        <tr>
+                          <td>Respostas <code>204</code> / <code>304</code> no Workers</td>
+                          <td>O runtime da Cloudflare lança erro ao instanciar <code>Response</code> com body em status sem conteúdo.</td>
+                          <td>Trata <code>204</code> e <code>304</code> explicitamente passando <code>null</code> no corpo da resposta.</td>
+                        </tr>
+                        <tr>
+                          <td>Expiração de token OAuth</td>
+                          <td>Tokens do Entra ID expiram a cada hora e derrubam sincronizações.</td>
+                          <td>Mantém o token em cache no Isolate e renova em segundo plano quando faltam menos de 2 minutos.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </section>
+
+            <section id="decisoes-tecnicas" class="doc-section" data-reveal>
+              <h2>Decisões técnicas</h2>
+              <p>
+                Escolhas feitas pensando no limite de CPU e memória dos Cloudflare Workers
+                (especialmente no plano gratuito):
+              </p>
+
+              <div class="doc-grid-2">
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Performance</span>
+                  <h4>Lookups <code>O(1)</code> pré-compilados</h4>
+                  <p>
+                    O <code>schema-manager.js</code> carrega o schema do KV uma vez por Isolate e
+                    monta mapas <code>Map</code>/<code>Set</code> (incluindo versões
+                    case-insensitive) e closures por tabela via <code>getProcessRowFn</code>,
+                    evitando varreduras repetidas em cada linha do JSON.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Zero overhead</span>
+                  <h4>Pass-Through com custo mínimo</h4>
+                  <p>
+                    Quando não há schema configurado no KV, o Worker evita até o
+                    <code>JSON.parse</code> na resposta de listagem — reescreve apenas o
+                    <code>@odata.nextLink</code> direto no texto e devolve o payload original.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Segurança</span>
+                  <h4>Credenciais isoladas na Cloudflare</h4>
+                  <p>
+                    <code>AZURE_TENANT_ID</code>, <code>AZURE_CLIENT_ID</code> e
+                    <code>AZURE_CLIENT_SECRET</code> ficam apenas nos Secrets do Worker e nunca
+                    aparecem no AppSheet nem no navegador do usuário.
+                  </p>
+                </div>
+                <div class="doc-cell">
+                  <span class="doc-cell-kicker">Operação</span>
+                  <h4>Deploy automatizado ou manual</h4>
+                  <p>
+                    Além do fluxo padrão com Wrangler CLI (<code>kv:key put</code>,
+                    <code>secret put</code> e <code>deploy</code>), o repositório traz um script
+                    <code>deploy.ps1</code> para subir segredos, schema e Worker de uma vez no
+                    Windows.
+                  </p>
+                </div>
+              </div>
+
+              <details class="doc-details">
+                <summary>Ver organização dos arquivos do projeto</summary>
+                <div class="doc-details-body">
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span>Estrutura · SheetVerse</span>
+                      <button type="button" class="code-copy-btn">Copiar</button>
+                    </div>
+                    <pre><code>├── worker.js            # Entrada do Cloudflare Worker, auth, cache OAuth e roteamento
+├── metadata-filter.js   # Intercepta e enxuga o XML $metadata de 30 MB+ do Dataverse
+├── schema-manager.js    # Mapeamento bidirecional O(1) entre nomes do Dataverse e displayName
+├── schema.json          # Definição das tabelas e colunas expostas (enviada ao KV)
+├── deploy.ps1           # Script PowerShell para subir secrets, schema no KV e Worker
+├── wrangler.toml        # Configuração do Worker e binding do KV SHEETVERSE_CONFIG
+└── .env.example         # Modelo das variáveis de ambiente e segredos</code></pre>
+                  </div>
+                  <p>
+                    O endpoint <code>/health</code> também fica exposto sem depender do Dataverse
+                    para checagem rápida do Worker durante desenvolvimento local
+                    (<code>npx wrangler dev</code>) ou monitoramento.
+                  </p>
+                </div>
+              </details>
+
+              <nav class="doc-pager" aria-label="Navegação entre projetos">
+                <a href="../d1sheet/" class="doc-nav-card">
+                  <span>← Projeto anterior</span>
+                  <strong>D1Sheet</strong>
+                </a>
+                <a href="../smart-guide/" class="doc-nav-card is-next">
+                  <span>Próximo projeto →</span>
+                  <strong>Smart Guide</strong>
+                </a>
+              </nav>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <strong>Fábio Vieira Gambarini</strong>
+            <p>Desenvolvedor de soluções</p>
+          </div>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="../../">Início</a>
+            <a href="../../#cases">Cases</a>
+            <a href="../../#projetos">Projetos</a>
+            <a href="https://github.com/vieirafabiog/SheetVerse" target="_blank" rel="noopener noreferrer">Repositório ↗</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>vieirafabiog.github.io/projetos/sheetverse/</span>
+          <a href="#topo" class="footer-top-link">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../../app.js" defer></script>
+  </body>
+</html>
