@@ -67,96 +67,156 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Project Category Filter Tabs
+     3. Pinned Full-Viewport Scroll Showcases (Cases & Projects)
      ------------------------------------------------------------------------ */
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('#projects-grid .project-card');
+  const showcaseElements = Array.from(document.querySelectorAll('[data-showcase]'));
+  const showcases = [];
 
-  if (filterButtons.length && projectCards.length) {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.filter;
+  showcaseElements.forEach((section) => {
+    const track = section.querySelector('.cases-track');
+    const allSlides = Array.from(section.querySelectorAll('.case-slide'));
+    const allTabs = Array.from(section.querySelectorAll('.case-tab-btn'));
+    const controlsInner = section.querySelector('.cases-controls-inner');
+    const counterCurrent = section.querySelector('[data-showcase-current]');
+    const counterTotal = section.querySelector('[data-showcase-total]');
+    const filterButtons = Array.from(section.querySelectorAll('.stage-filter-btn'));
 
-        filterButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
+    if (!track || !allSlides.length) return;
+
+    const state = {
+      section,
+      track,
+      allSlides,
+      allTabs,
+      controlsInner,
+      counterCurrent,
+      counterTotal,
+      visibleSlides: allSlides.slice(),
+      visibleTabs: allTabs.slice(),
+      activeIndex: -1,
+    };
+
+    const syncTrackSize = () => {
+      const count = Math.max(1, state.visibleSlides.length);
+      track.style.setProperty('--showcase-slides', String(count));
+      if (counterTotal) {
+        counterTotal.textContent = String(count).padStart(2, '0');
+      }
+    };
+
+    const setActive = (index, segmentProgress, force = false) => {
+      const total = state.visibleSlides.length;
+      if (!total) return;
+
+      const clamped = Math.max(0, Math.min(total - 1, index));
+
+      if (force || clamped !== state.activeIndex) {
+        state.activeIndex = clamped;
+
+        state.visibleSlides.forEach((slide, i) => {
+          const slideState = i < clamped ? 'past' : i === clamped ? 'active' : 'upcoming';
+          slide.setAttribute('data-state', slideState);
+          slide.setAttribute('aria-hidden', String(i !== clamped));
         });
 
-        projectCards.forEach((card) => {
-          const visible = target === 'all' || card.dataset.category === target;
-          card.classList.toggle('hidden', !visible);
-          if (visible) {
-            card.classList.add('is-visible');
-          }
-        });
-      });
-    });
-  }
+        if (counterCurrent) {
+          counterCurrent.textContent = String(clamped + 1).padStart(2, '0');
+        }
 
-  /* ------------------------------------------------------------------------
-     4. Pinned Full-Viewport Cases Scroll Storytelling
-     ------------------------------------------------------------------------ */
-  const casesTrack = document.querySelector('.cases-track');
-  const caseSlides = Array.from(document.querySelectorAll('.case-slide'));
-  const caseTabBtns = Array.from(document.querySelectorAll('.case-tab-btn'));
-  const caseCounterCurrent = document.getElementById('case-counter-current');
-
-  let activeCaseIndex = 0;
-
-  const setActiveCase = (index, segmentProgress) => {
-    const total = caseSlides.length;
-    if (!total) return;
-
-    const clampedIndex = Math.max(0, Math.min(total - 1, index));
-
-    if (clampedIndex !== activeCaseIndex || !caseSlides[clampedIndex].hasAttribute('data-state')) {
-      activeCaseIndex = clampedIndex;
-      caseSlides.forEach((slide, i) => {
-        const state = i < clampedIndex ? 'past' : i === clampedIndex ? 'active' : 'upcoming';
-        slide.setAttribute('data-state', state);
-        slide.setAttribute('aria-hidden', String(i !== clampedIndex));
-      });
-
-      if (caseCounterCurrent) {
-        caseCounterCurrent.textContent = String(clampedIndex + 1).padStart(2, '0');
+        // Gently keep the active tab centered inside horizontally scrollable strip (mobile)
+        const activeTab = state.visibleTabs[clamped];
+        if (controlsInner && activeTab && controlsInner.scrollWidth > controlsInner.clientWidth + 4) {
+          const targetLeft =
+            activeTab.offsetLeft - (controlsInner.clientWidth - activeTab.offsetWidth) / 2;
+          controlsInner.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        }
       }
-    }
 
-    caseTabBtns.forEach((btn, i) => {
-      const isActive = i === clampedIndex;
-      btn.classList.toggle('active', isActive);
-      btn.setAttribute('aria-selected', String(isActive));
+      state.visibleTabs.forEach((btn, i) => {
+        const isActive = i === clamped;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
 
-      const fill = btn.querySelector('.case-tab-fill');
-      if (fill) {
-        let ratio = 0;
-        if (i < clampedIndex) ratio = 1;
-        else if (i === clampedIndex) ratio = Math.max(0.06, Math.min(1, segmentProgress));
-        fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
-    });
-  };
+        const fill = btn.querySelector('.case-tab-fill');
+        if (fill) {
+          let ratio = 0;
+          if (i < clamped) ratio = 1;
+          else if (i === clamped) ratio = Math.max(0.06, Math.min(1, segmentProgress));
+          fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      });
+    };
 
-  if (casesTrack && caseSlides.length) {
-    setActiveCase(0, 0.08);
-
-    // Clickable / tappable step tabs jump smoothly to that case's scroll anchor
-    caseTabBtns.forEach((btn, idx) => {
+    // Clickable / tappable step tabs jump smoothly to that slide's scroll anchor
+    allTabs.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const rect = casesTrack.getBoundingClientRect();
+        const visibleIdx = state.visibleTabs.indexOf(btn);
+        if (visibleIdx < 0) return;
+        const rect = track.getBoundingClientRect();
         const trackTop = window.scrollY + rect.top;
-        const scrollable = Math.max(1, casesTrack.offsetHeight - window.innerHeight);
-        const total = caseSlides.length;
-        const targetRatio = (idx + 0.12) / total;
+        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+        const total = Math.max(1, state.visibleSlides.length);
+        const targetRatio = (visibleIdx + 0.14) / total;
         const targetY = trackTop + scrollable * targetRatio;
         window.scrollTo({ top: targetY, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       });
     });
-  }
+
+    // Optional category filter buttons inside showcase topbar
+    if (filterButtons.length) {
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter || 'all';
+
+          filterButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.classList.toggle('active', isSelected);
+            b.setAttribute('aria-selected', String(isSelected));
+          });
+
+          state.visibleSlides = [];
+          state.visibleTabs = [];
+
+          allSlides.forEach((slide, i) => {
+            const match = filter === 'all' || slide.dataset.category === filter;
+            slide.classList.toggle('is-filtered-out', !match);
+            if (match) {
+              state.visibleSlides.push(slide);
+            } else {
+              slide.setAttribute('aria-hidden', 'true');
+            }
+
+            const tab = allTabs[i];
+            if (tab) {
+              tab.classList.toggle('is-filtered-out', !match);
+              if (match) state.visibleTabs.push(tab);
+            }
+          });
+
+          syncTrackSize();
+          setActive(0, 0.08, true);
+
+          // Align viewport cleanly to the start of this showcase so slide 01 is immediately visible
+          const rect = track.getBoundingClientRect();
+          const trackTop = window.scrollY + rect.top;
+          if (window.scrollY > trackTop + 40) {
+            window.scrollTo({ top: trackTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+    }
+
+    syncTrackSize();
+    setActive(0, 0.08, true);
+    state.setActive = setActive;
+    showcases.push(state);
+  });
 
   /* ------------------------------------------------------------------------
-     5. Experience Scroll-Drawn Timeline + Global Scroll Telemetry Loop (rAF)
+     4. Experience Scroll-Drawn Timeline + Global Scroll Telemetry Loop (rAF)
      ------------------------------------------------------------------------ */
   const timeline = document.querySelector('.timeline');
   const timelineFill = document.querySelector('.timeline-rail-fill');
@@ -182,17 +242,19 @@
       scrollCue.style.pointerEvents = scrollY > 90 ? 'none' : 'auto';
     }
 
-    // Update pinned Cases stage
-    if (casesTrack && caseSlides.length && window.innerHeight > 600 && !prefersReducedMotion) {
-      const rect = casesTrack.getBoundingClientRect();
-      const scrollable = Math.max(1, casesTrack.offsetHeight - window.innerHeight);
-      const raw = -rect.top / scrollable;
-      const clamped = Math.max(0, Math.min(0.9999, raw));
-      const total = caseSlides.length;
-      const scaled = clamped * total;
-      const idx = Math.floor(scaled);
-      const segProgress = scaled - idx;
-      setActiveCase(idx, raw < 0 ? 0.06 : raw >= 1 ? 1 : segProgress);
+    // Update all pinned full-viewport showcases (Cases + Projects)
+    if (showcases.length && window.innerHeight > 600 && !prefersReducedMotion) {
+      showcases.forEach((sc) => {
+        const rect = sc.track.getBoundingClientRect();
+        const scrollable = Math.max(1, sc.track.offsetHeight - window.innerHeight);
+        const raw = -rect.top / scrollable;
+        const clamped = Math.max(0, Math.min(0.9999, raw));
+        const total = Math.max(1, sc.visibleSlides.length);
+        const scaled = clamped * total;
+        const idx = Math.floor(scaled);
+        const segProgress = scaled - idx;
+        sc.setActive(idx, raw < 0 ? 0.06 : raw >= 1 ? 1 : segProgress);
+      });
     }
 
     // Update Experience timeline line draw
@@ -221,7 +283,7 @@
   updateOnScroll();
 
   /* ------------------------------------------------------------------------
-     6. Active Section Tracking (Navbar + Desktop Edge Rail + Detail Page TOC)
+     5. Active Section Tracking (Navbar + Desktop Edge Rail + Detail Page TOC)
      ------------------------------------------------------------------------ */
   const setupScrollSpy = (sectionSelector, linkSelector) => {
     const sections = Array.from(document.querySelectorAll(sectionSelector));
@@ -257,7 +319,7 @@
   setupScrollSpy('.doc-section[id]', '.doc-toc a[href^="#"]');
 
   /* ------------------------------------------------------------------------
-     7. Detail Pages: Code Block Copy Button
+     6. Detail Pages: Code Block Copy Button
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.code-copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -275,14 +337,13 @@
           btn.classList.remove('copied');
         }, 1800);
       } catch {
-        // Fallback if clipboard API unavailable
         btn.textContent = 'Selecionar';
       }
     });
   });
 
   /* ------------------------------------------------------------------------
-     8. Detail Pages: Image Lightbox Zoom
+     7. Detail Pages: Image Lightbox Zoom
      ------------------------------------------------------------------------ */
   const lightboxTriggers = document.querySelectorAll('[data-lightbox]');
   if (lightboxTriggers.length) {

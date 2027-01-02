@@ -425,16 +425,16 @@
       </section>
 
       <!-- 02 · Cases Corporativos (Pinned Full-Viewport Scroll Storytelling) -->
-      <section id="cases" class="cases-section" aria-label="Cases corporativos">
-        <div class="cases-track">
+      <section id="cases" class="cases-section" data-showcase="cases" aria-label="Cases corporativos">
+        <div class="cases-track" style="--showcase-slides: 3">
           <div class="cases-sticky">
             <!-- Stage Top Header -->
             <div class="cases-topbar">
               <div class="cases-topbar-inner">
                 <div class="cases-topbar-left">
-                  <span class="cases-topbar-label">02 · Cases corporativos</span>
+                  <h2 class="cases-topbar-label">02 · Cases corporativos</h2>
                   <span class="cases-counter" aria-live="polite">
-                    <strong id="case-counter-current">01</strong> / 03
+                    <strong data-showcase-current>01</strong> / <span data-showcase-total>03</span>
                   </span>
                 </div>
                 <div class="cases-topbar-actions">
@@ -713,245 +713,599 @@
         </div>
       </section>
 
-      <!-- 03 · Projetos -->
-      <section id="projetos" class="section">
-        <div class="section-rule" data-line-draw aria-hidden="true"></div>
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <div class="section-head-copy">
-              <span class="kicker"><strong>03</strong> Projetos</span>
-              <h2>Ferramentas, integrações e aplicações</h2>
-              <p>
-                Projetos próprios, utilitários open source e sistemas em desenvolvimento. Os
-                detalhes técnicos completos ficam disponíveis na página dedicada de cada projeto e
-                no portfólio do GitHub.
-              </p>
+      <!-- 03 · Projetos (Pinned Full-Viewport Scroll Storytelling) -->
+      <section id="projetos" class="cases-section" data-showcase="projetos" aria-label="Projetos">
+        <div class="cases-track" style="--showcase-slides: 7">
+          <div class="cases-sticky">
+            <!-- Stage Top Header with Category Filters -->
+            <div class="cases-topbar">
+              <div class="cases-topbar-inner has-filters">
+                <div class="cases-topbar-left">
+                  <h2 class="cases-topbar-label">03 · Projetos</h2>
+                  <span class="cases-counter" aria-live="polite">
+                    <strong data-showcase-current>01</strong> / <span data-showcase-total>07</span>
+                  </span>
+                </div>
+
+                <div class="cases-topbar-actions">
+                  <div class="stage-filters" role="tablist" aria-label="Filtrar projetos por categoria">
+                    <button type="button" class="stage-filter-btn active" data-filter="all" role="tab" aria-selected="true">
+                      Todos <span class="stage-filter-count">07</span>
+                    </button>
+                    <button type="button" class="stage-filter-btn" data-filter="integracao" role="tab" aria-selected="false">
+                      Integrações <span class="stage-filter-count">04</span>
+                    </button>
+                    <button type="button" class="stage-filter-btn" data-filter="aplicacao" role="tab" aria-selected="false">
+                      Aplicações <span class="stage-filter-count">03</span>
+                    </button>
+                  </div>
+                  <a href="#experiencia" class="cases-skip">Experiência ↓</a>
+                  <a
+                    href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/README.md"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cases-skip"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <a
-              href="https://github.com/vieirafabiog/vieirafabiog/blob/main/Portif%C3%B3lio/README.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-secondary btn-sm"
-            >
-              Portfólio no GitHub ↗
-            </a>
-          </div>
+            <!-- Full-Viewport Projects Stage -->
+            <div class="cases-stage">
+              <!-- Projeto 01: bib -->
+              <article class="case-slide" data-category="integracao" data-state="active">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 01</span>
+                    <span>·</span>
+                    <span>Biblioteca · Open Source · npm · MIT</span>
+                  </div>
 
-          <div class="filter-tabs" role="tablist" aria-label="Filtrar projetos por categoria" data-reveal>
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
-              Todos <span class="filter-count">07</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="integracao" role="tab" aria-selected="false">
-              Integrações &amp; Ferramentas <span class="filter-count">04</span>
-            </button>
-            <button type="button" class="filter-btn" data-filter="aplicacao" role="tab" aria-selected="false">
-              Aplicações <span class="filter-count">03</span>
-            </button>
-          </div>
+                  <h3>bib</h3>
+                  <p class="case-tagline">
+                    Browser-in-browser headless via streaming de DOM e CSS
+                  </p>
+                  <p class="case-desc">
+                    Biblioteca publicada no npm (<code>bib-browser</code>) para incorporar sites que
+                    bloqueiam <code>iframe</code> (<code>X-Frame-Options</code> / <code>CSP</code>)
+                    sem streaming pesado de vídeo. Roda a página no domínio real via Playwright e
+                    transmite patches de HTML/CSS via WebSocket — com <code>0 B/s</code> parado,
+                    sessão portável em JSON, captura de popups, tema escuro por aba e cascata
+                    adaptativa para <code>&lt;canvas&gt;</code> (RDP/VDI).
+                  </p>
 
-          <div class="projects-grid" id="projects-grid">
-            <!-- bib -->
-            <article class="project-card featured" data-category="integracao" data-reveal>
-              <div class="project-meta">
-                <span>01 · Biblioteca · Open Source</span>
-                <span class="project-status is-accent">npm · MIT</span>
-              </div>
-              <a href="projetos/bib/" class="project-title-link">
-                <h3>bib</h3>
-              </a>
-              <p class="project-tagline">Browser-in-browser headless via streaming de DOM e CSS</p>
-              <p class="project-desc">
-                Biblioteca publicada no npm (<code>bib-browser</code>) para incorporar sites que
-                bloqueiam <code>iframe</code> (<code>X-Frame-Options</code> / <code>CSP</code>)
-                sem streaming pesado de vídeo. Roda a página no domínio real via Playwright e
-                transmite patches de HTML/CSS via WebSocket — com <code>0 B/s</code> parado,
-                sessão portável em JSON, captura de popups, tema escuro por aba e cascata
-                adaptativa para <code>&lt;canvas&gt;</code> (RDP/VDI).
-              </p>
-              <p class="spec-line">
-                <span>TypeScript</span><span class="spec-sep">·</span><span>Node.js</span><span class="spec-sep">·</span><span>React</span><span class="spec-sep">·</span><span>Playwright</span><span class="spec-sep">·</span><span>WebSocket</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/bib/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <div class="project-ext-links">
-                  <a href="https://vieirafabiog.github.io/bib/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
-                  <a href="https://www.npmjs.com/package/bib-browser" target="_blank" rel="noopener noreferrer">npm ↗</a>
-                  <a href="https://github.com/vieirafabiog/bib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>0 B/s</em> parado</span>
+                    <span class="case-impact-note">
+                      DOM e CSS nativos via WebSocket · ~50–80 MB RAM no modo Low-RAM
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>TypeScript</span><span class="spec-sep">·</span><span>Node.js</span><span class="spec-sep">·</span><span>React</span><span class="spec-sep">·</span><span>Playwright</span><span class="spec-sep">·</span><span>WebSocket</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/bib/" class="btn btn-primary">Ver página do projeto →</a>
+                    <div class="project-ext-links">
+                      <a href="https://vieirafabiog.github.io/bib/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+                      <a href="https://www.npmjs.com/package/bib-browser" target="_blank" rel="noopener noreferrer">npm ↗</a>
+                      <a href="https://github.com/vieirafabiog/bib" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
 
-            <!-- D1Sheet -->
-            <article class="project-card featured" data-category="integracao" data-reveal style="--delay: 70ms">
-              <div class="project-meta">
-                <span>02 · Integração · Open Source</span>
-                <span class="project-status is-accent">v1.0 · MIT</span>
-              </div>
-              <a href="projetos/d1sheet/" class="project-title-link">
-                <h3>D1Sheet</h3>
-              </a>
-              <p class="project-tagline">Gateway OData v4 serverless para Cloudflare D1</p>
-              <p class="project-desc">
-                Conecta bancos Cloudflare D1 (SQLite na edge) ao Google AppSheet, Power BI e Excel
-                sem precisar manter servidor SQL dedicado. Lê o schema automaticamente, gera
-                <code>/$metadata</code> e traduz filtros OData para SQLite parametrizado com CRUD
-                completo.
-              </p>
-              <p class="spec-line">
-                <span>TypeScript</span><span class="spec-sep">·</span><span>Cloudflare Workers</span><span class="spec-sep">·</span><span>Cloudflare D1</span><span class="spec-sep">·</span><span>OData v4</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/d1sheet/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <div class="project-ext-links">
-                  <a href="https://vieirafabiog.github.io/D1Sheet/" target="_blank" rel="noopener noreferrer">Simulador ↗</a>
-                  <a href="https://github.com/vieirafabiog/D1Sheet" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <div class="case-visual" aria-label="Arquitetura da biblioteca bib-browser">
+                  <div class="case-visual-header">
+                    <span>DOM + CSS Streaming · WebSocket</span>
+                    <span>bib-browser</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="mini-flow">
+                      <div class="mini-flow-node">
+                        <small>Cliente</small>
+                        <strong>BibViewport</strong>
+                        <span>DOM Morph por chave + Event Bridge sem flicker.</span>
+                      </div>
+                      <div class="mini-flow-node highlight">
+                        <small>Servidor</small>
+                        <strong>WS + Proxy</strong>
+                        <span>RFC 6455 próprio + asset proxy autenticado.</span>
+                      </div>
+                      <div class="mini-flow-node">
+                        <small>Domínio real</small>
+                        <strong>Chromium</strong>
+                        <span>BrowserContext isolado com cookies e SSO reais.</span>
+                      </div>
+                    </div>
+
+                    <pre class="stage-code"><code><span class="hl-muted">// Back-end Node.js + Front-end React</span>
+const bib = <span class="hl-accent">createBibServer</span>();
+bib.attach(server);
+
+&lt;<span class="hl-accent">BibViewport</span> endpoint="ws://localhost:3001/__bib_ws__"
+  url="https://portal.empresa.com.br/" streamMode="auto" /&gt;</code></pre>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <!-- SheetVerse -->
-            <article class="project-card" data-category="integracao" data-reveal>
-              <div class="project-meta">
-                <span>03 · Integração · Open Source</span>
-                <span class="project-status">Produção</span>
-              </div>
-              <a href="projetos/sheetverse/" class="project-title-link">
-                <h3>SheetVerse</h3>
-              </a>
-              <p class="project-tagline">Proxy OData v4 entre Google AppSheet e Microsoft Dataverse</p>
-              <p class="project-desc">
-                Proxy serverless em Cloudflare Workers que intermedeia OAuth 2.0 (Entra ID) com
-                cache de token, filtra o XML <code>$metadata</code> de 30 MB+ do Dataverse em
-                tempo real e permite virtualizar nomes de colunas via Cloudflare KV.
-              </p>
-              <p class="spec-line">
-                <span>JavaScript</span><span class="spec-sep">·</span><span>Cloudflare Workers</span><span class="spec-sep">·</span><span>Dataverse</span><span class="spec-sep">·</span><span>AppSheet</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/sheetverse/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <div class="project-ext-links">
-                  <a href="https://github.com/vieirafabiog/SheetVerse" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <!-- Projeto 02: D1Sheet -->
+              <article class="case-slide" data-category="integracao" data-state="upcoming" aria-hidden="true">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 02</span>
+                    <span>·</span>
+                    <span>Integração · Open Source · v1.0 · MIT</span>
+                  </div>
+
+                  <h3>D1Sheet</h3>
+                  <p class="case-tagline">Gateway OData v4 serverless para Cloudflare D1</p>
+                  <p class="case-desc">
+                    Conecta bancos Cloudflare D1 (SQLite na edge) ao Google AppSheet, Power BI e
+                    Excel sem precisar manter servidor SQL dedicado. Lê o schema automaticamente,
+                    gera <code>/$metadata</code> e traduz filtros OData para SQLite parametrizado
+                    com CRUD completo.
+                  </p>
+
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>OData v4</em> → SQLite</span>
+                    <span class="case-impact-note">
+                      introspecção automática de schema e parser AST próprio na edge
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>TypeScript</span><span class="spec-sep">·</span><span>Cloudflare Workers</span><span class="spec-sep">·</span><span>Cloudflare D1</span><span class="spec-sep">·</span><span>OData v4</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/d1sheet/" class="btn btn-primary">Ver página do projeto →</a>
+                    <div class="project-ext-links">
+                      <a href="https://vieirafabiog.github.io/D1Sheet/" target="_blank" rel="noopener noreferrer">Simulador ↗</a>
+                      <a href="https://github.com/vieirafabiog/D1Sheet" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
 
-            <!-- Smart Guide -->
-            <article class="project-card" data-category="aplicacao" data-reveal style="--delay: 70ms">
-              <div class="project-meta">
-                <span>04 · Aplicação · Self-hosted</span>
-                <span class="project-status">Em desenvolvimento</span>
-              </div>
-              <a href="projetos/smart-guide/" class="project-title-link">
-                <h3>Smart Guide</h3>
-              </a>
-              <p class="project-tagline">Treinamentos corporativos e guias passo a passo</p>
-              <p class="project-desc">
-                Plataforma auto-hospedada via Docker Compose para centralizar manuais e
-                treinamentos internos, com app mobile (pareamento por QR Code e estudo offline),
-                exportação em PDF e conectores de storage para Local, S3, Azure e SharePoint.
-              </p>
-              <p class="spec-line">
-                <span>TypeScript</span><span class="spec-sep">·</span><span>Fastify</span><span class="spec-sep">·</span><span>Expo</span><span class="spec-sep">·</span><span>PostgreSQL</span><span class="spec-sep">·</span><span>Docker</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/smart-guide/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <div class="project-ext-links">
-                  <a href="https://github.com/vieirafabiog/SmartGuide" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <div class="case-visual" aria-label="Pipeline OData para SQLite do D1Sheet">
+                  <div class="case-visual-header">
+                    <span>Edge Gateway · Cloudflare D1</span>
+                    <span>v1.0 · MIT</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="mini-flow">
+                      <div class="mini-flow-node">
+                        <small>Clientes</small>
+                        <strong>AppSheet / BI</strong>
+                        <span>Consultas OData v4 com filtros delegados.</span>
+                      </div>
+                      <div class="mini-flow-node highlight">
+                        <small>Compilador</small>
+                        <strong>AST Parser</strong>
+                        <span>Tokenizer próprio + Basic Auth SHA-256.</span>
+                      </div>
+                      <div class="mini-flow-node">
+                        <small>Banco Edge</small>
+                        <strong>D1 SQLite</strong>
+                        <span>Binding nativo e <code>RETURNING *</code> no CRUD.</span>
+                      </div>
+                    </div>
+
+                    <pre class="stage-code"><code><span class="hl-muted">// OData $filter compilado em SQLite seguro</span>
+GET /odata/Customers?<span class="hl-accent">$filter</span>=Balance ge 1000
+<span class="hl-accent">→</span> SELECT * FROM "Customers" WHERE ("Balance" &gt;= ?)
+<span class="hl-muted">-- params: [1000] · zero concatenação de string</span></code></pre>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <!-- data-2-sql -->
-            <article class="project-card" data-category="integracao" data-reveal>
-              <div class="project-meta">
-                <span>05 · Ferramenta Web</span>
-                <span class="project-status is-accent">Online</span>
-              </div>
-              <a href="projetos/data-2-sql/" class="project-title-link">
-                <h3>data-2-sql</h3>
-              </a>
-              <p class="project-tagline">Conversor de arquivos de dados para scripts SQL</p>
-              <p class="project-desc">
-                Aplicação web para anexar arquivos de dados em diferentes formatos, ajustar os
-                tipos das colunas e gerar SQL pronto para importar nos principais bancos
-                relacionais sem conversão manual.
-              </p>
-              <p class="spec-line">
-                <span>TypeScript</span><span class="spec-sep">·</span><span>React</span><span class="spec-sep">·</span><span>SQL</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/data-2-sql/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <div class="project-ext-links">
-                  <a href="https://data-2-sql.web.app/" target="_blank" rel="noopener noreferrer">Abrir site ↗</a>
-                  <a href="https://github.com/vieirafabiog/data2sql" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <!-- Projeto 03: SheetVerse -->
+              <article class="case-slide" data-category="integracao" data-state="upcoming" aria-hidden="true">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 03</span>
+                    <span>·</span>
+                    <span>Integração · Open Source · Produção</span>
+                  </div>
+
+                  <h3>SheetVerse</h3>
+                  <p class="case-tagline">
+                    Proxy OData v4 entre Google AppSheet e Microsoft Dataverse
+                  </p>
+                  <p class="case-desc">
+                    Proxy serverless em Cloudflare Workers que intermedeia OAuth 2.0 (Entra ID) com
+                    cache de token, filtra o XML <code>$metadata</code> de 30 MB+ do Dataverse em
+                    tempo real e permite virtualizar nomes de colunas via Cloudflare KV.
+                  </p>
+
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>30 MB+</em> → KB</span>
+                    <span class="case-impact-note">
+                      filtro de $metadata na edge, renovação OAuth 2.0 e mapeamento O(1) no KV
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>JavaScript</span><span class="spec-sep">·</span><span>Cloudflare Workers</span><span class="spec-sep">·</span><span>Dataverse</span><span class="spec-sep">·</span><span>AppSheet</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/sheetverse/" class="btn btn-primary">Ver página do projeto →</a>
+                    <div class="project-ext-links">
+                      <a href="https://github.com/vieirafabiog/SheetVerse" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
 
-            <!-- papyrus -->
-            <article class="project-card" data-category="aplicacao" data-reveal style="--delay: 70ms">
-              <div class="project-meta">
-                <span>06 · Aplicação · Self-hosted</span>
-                <span class="project-status">v1.0-rc.1</span>
-              </div>
-              <a href="projetos/papyrus/" class="project-title-link">
-                <h3>papyrus</h3>
-              </a>
-              <p class="project-tagline">Gestão Eletrônica de Documentos (GED)</p>
-              <p class="project-desc">
-                GED self-hosted via Docker Compose com metadados tipados, versões imutáveis
-                (append-only), busca no conteúdo dos arquivos, fluxos de aprovação, controle de
-                vencimentos e storage desacoplado (Local, S3/MinIO e SharePoint).
-              </p>
-              <p class="spec-line">
-                <span>TypeScript</span><span class="spec-sep">·</span><span>Fastify</span><span class="spec-sep">·</span><span>React</span><span class="spec-sep">·</span><span>PostgreSQL</span><span class="spec-sep">·</span><span>Docker</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/papyrus/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <div class="project-ext-links">
-                  <a href="https://github.com/vieirafabiog/papyrus" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <div class="case-visual" aria-label="Mediação SheetVerse entre AppSheet e Dataverse">
+                  <div class="case-visual-header">
+                    <span>Proxy Reverso · Entra ID + KV</span>
+                    <span>Produção</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="gen-stack">
+                      <div class="gen-step">
+                        <span class="gen-code">OAUTH</span>
+                        <div>
+                          <strong>Basic Auth → Bearer Entra ID</strong>
+                          <span>Credenciais Azure isoladas nos Secrets do Worker com cache automático de token.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step is-current">
+                        <span class="gen-code">XML</span>
+                        <div>
+                          <strong>Filtro de $metadata em tempo real</strong>
+                          <span>Corta tabelas internas do XML de 30 MB+ do Dataverse antes de chegar ao AppSheet.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step">
+                        <span class="gen-code">KV O(1)</span>
+                        <div>
+                          <strong>Schema virtual e limpeza de GUIDs</strong>
+                          <span>Traduz prefixos <code>cr123_*</code>, injeta <code>If-Match: *</code> e reescreve <code>@odata.nextLink</code>.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
 
-            <!-- wApps -->
-            <article class="project-card" data-category="aplicacao" data-reveal>
-              <div class="project-meta">
-                <span>07 · Aplicação</span>
-                <span class="project-status">Em desenvolvimento · Privado</span>
+              <!-- Projeto 04: Smart Guide -->
+              <article class="case-slide" data-category="aplicacao" data-state="upcoming" aria-hidden="true">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 04</span>
+                    <span>·</span>
+                    <span>Aplicação · Self-hosted · Em desenvolvimento</span>
+                  </div>
+
+                  <h3>Smart Guide</h3>
+                  <p class="case-tagline">Treinamentos corporativos e guias passo a passo</p>
+                  <p class="case-desc">
+                    Plataforma auto-hospedada via Docker Compose para centralizar manuais e
+                    treinamentos internos, com app mobile (pareamento por QR Code e estudo offline),
+                    exportação em PDF e conectores de storage para Local, S3, Azure e SharePoint.
+                  </p>
+
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>BYOS</em> + Offline</span>
+                    <span class="case-impact-note">
+                      pareamento por QR Code, download offline no celular e manual em PDF
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>TypeScript</span><span class="spec-sep">·</span><span>Fastify</span><span class="spec-sep">·</span><span>Expo</span><span class="spec-sep">·</span><span>PostgreSQL</span><span class="spec-sep">·</span><span>Docker</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/smart-guide/" class="btn btn-primary">Ver página do projeto →</a>
+                    <div class="project-ext-links">
+                      <a href="https://github.com/vieirafabiog/SmartGuide" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="case-visual" aria-label="Arquitetura self-hosted do Smart Guide">
+                  <div class="case-visual-header">
+                    <span>Monorepo Self-hosted · 3 Containers</span>
+                    <span>Docker Compose</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="gen-stack">
+                      <div class="gen-step">
+                        <span class="gen-code">CLIENT</span>
+                        <div>
+                          <strong>sg-web · Expo Universal</strong>
+                          <span>Web SPA + app iOS/Android com pareamento por QR Code e SQLite offline.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step is-current">
+                        <span class="gen-code">API</span>
+                        <div>
+                          <strong>sg-api · Fastify 5 + Better Auth</strong>
+                          <span>Google/Entra SSO, RBAC, exportação PDF, magic bytes e API externa ERP/RH.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step">
+                        <span class="gen-code">MEDIA</span>
+                        <div>
+                          <strong>Storage Plugável + Streaming</strong>
+                          <span>Local, S3/R2, Azure Blob ou SharePoint com HTTP Range (206) autenticado.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step">
+                        <span class="gen-code">DADOS</span>
+                        <div>
+                          <strong>PostgreSQL 17 + Drizzle</strong>
+                          <span>Busca <code>pg_trgm</code>, progresso por etapa e 3 idiomas nativos (pt/en/es).</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Projeto 05: data-2-sql -->
+              <article class="case-slide" data-category="integracao" data-state="upcoming" aria-hidden="true">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 05</span>
+                    <span>·</span>
+                    <span>Ferramenta Web · Online</span>
+                  </div>
+
+                  <h3>data-2-sql</h3>
+                  <p class="case-tagline">Conversor de arquivos de dados para scripts SQL</p>
+                  <p class="case-desc">
+                    Aplicação web para anexar arquivos de dados em diferentes formatos, ajustar os
+                    tipos das colunas e gerar SQL pronto para importar nos principais bancos
+                    relacionais sem conversão manual.
+                  </p>
+
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>4</em> formatos → 4 bancos</span>
+                    <span class="case-impact-note">
+                      CSV, Excel, JSON e XML convertidos direto no navegador sem backend
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>TypeScript</span><span class="spec-sep">·</span><span>React</span><span class="spec-sep">·</span><span>SQL</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/data-2-sql/" class="btn btn-primary">Ver página do projeto →</a>
+                    <div class="project-ext-links">
+                      <a href="https://data-2-sql.web.app/" target="_blank" rel="noopener noreferrer">Abrir site ↗</a>
+                      <a href="https://github.com/vieirafabiog/data2sql" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="case-visual" aria-label="Pipeline client-side do data-2-sql">
+                  <div class="case-visual-header">
+                    <span>Conversor Client-side · Multi-dialeto</span>
+                    <span>Online</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="mini-flow">
+                      <div class="mini-flow-node">
+                        <small>01 · Leitura</small>
+                        <strong>4 Formatos</strong>
+                        <span>CSV, Excel (.xlsx/.xls), JSON e XML.</span>
+                      </div>
+                      <div class="mini-flow-node highlight">
+                        <small>02 · Tipagem</small>
+                        <strong>Inferência</strong>
+                        <span>Normaliza DD/MM/YYYY, vírgulas e booleanos.</span>
+                      </div>
+                      <div class="mini-flow-node">
+                        <small>03 · Saída</small>
+                        <strong>DDL + Insert</strong>
+                        <span>CREATE TABLE + inserts bulk ou individuais.</span>
+                      </div>
+                    </div>
+
+                    <div class="gen-stack">
+                      <div class="gen-step is-current">
+                        <span class="gen-code">DIALETOS</span>
+                        <div>
+                          <strong>PostgreSQL · MySQL · SQL Server · Oracle</strong>
+                          <span>Escape de identificadores e tipos SQL ajustados automaticamente por SGBD.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Projeto 06: papyrus -->
+              <article class="case-slide" data-category="aplicacao" data-state="upcoming" aria-hidden="true">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 06</span>
+                    <span>·</span>
+                    <span>Aplicação · Self-hosted · v1.0-rc.1</span>
+                  </div>
+
+                  <h3>papyrus</h3>
+                  <p class="case-tagline">Gestão Eletrônica de Documentos (GED)</p>
+                  <p class="case-desc">
+                    GED self-hosted via Docker Compose com metadados tipados, versões imutáveis
+                    (append-only), busca no conteúdo dos arquivos, fluxos de aprovação, controle de
+                    vencimentos e storage desacoplado (Local, S3/MinIO e SharePoint).
+                  </p>
+
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>Append-only</em> + SHA-256</span>
+                    <span class="case-impact-note">
+                      governança documental, autorização DENY &gt; ALLOW e zero telemetria externa
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>TypeScript</span><span class="spec-sep">·</span><span>Fastify</span><span class="spec-sep">·</span><span>React</span><span class="spec-sep">·</span><span>PostgreSQL</span><span class="spec-sep">·</span><span>Docker</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/papyrus/" class="btn btn-primary">Ver página do projeto →</a>
+                    <div class="project-ext-links">
+                      <a href="https://github.com/vieirafabiog/papyrus" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="case-visual" aria-label="Arquitetura modular do GED papyrus">
+                  <div class="case-visual-header">
+                    <span>Monólito Modular · GED Corporativo</span>
+                    <span>v1.0.0-rc.1</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="gen-stack">
+                      <div class="gen-step">
+                        <span class="gen-code">INGEST</span>
+                        <div>
+                          <strong>Upload em stream + Quarentena</strong>
+                          <span>Magic bytes, checksum SHA-256 e scanner ClamAV em modo fail-closed.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step is-current">
+                        <span class="gen-code">GOVERN</span>
+                        <div>
+                          <strong>Versões imutáveis, aprovação e retenção</strong>
+                          <span>Histórico append-only, legal hold, vencimentos e busca textual indexada.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step">
+                        <span class="gen-code">AUTHZ</span>
+                        <div>
+                          <strong>DENY &gt; ALLOW + Cofre AES-256-GCM</strong>
+                          <span>Escopo GLOBAL/FOLDER/DOCUMENT, Argon2id e trilha de auditoria imutável.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step">
+                        <span class="gen-code">STORAGE</span>
+                        <div>
+                          <strong>Local · S3 / MinIO · SharePoint</strong>
+                          <span>Roteamento por categoria atrás de Caddy HTTPS e worker assíncrono.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Projeto 07: wApps -->
+              <article class="case-slide" data-category="aplicacao" data-state="upcoming" aria-hidden="true">
+                <div class="case-copy">
+                  <div class="case-index-row">
+                    <span class="case-index-num">Projeto 07</span>
+                    <span>·</span>
+                    <span>Aplicação · Em desenvolvimento · Privado</span>
+                  </div>
+
+                  <h3>wApps</h3>
+                  <p class="case-tagline">Construtor de aplicativos sem lock-in</p>
+                  <p class="case-desc">
+                    Ideia em construção para criar sistemas internos simples e profissionais gerando
+                    front-end e back-end exportáveis, evitando prender o projeto à plataforma usada
+                    para desenvolvê-lo.
+                  </p>
+
+                  <div class="case-impact-line">
+                    <span class="case-impact-metric"><em>Zero</em> lock-in</span>
+                    <span class="case-impact-note">
+                      agilidade para criar sistemas internos com código próprio exportável
+                    </span>
+                  </div>
+
+                  <p class="spec-line">
+                    <span>Codegen</span><span class="spec-sep">·</span><span>Sem lock-in</span>
+                  </p>
+
+                  <div class="case-actions">
+                    <a href="projetos/wapps/" class="btn btn-primary">Ver página do projeto →</a>
+                    <span class="project-ext-muted">Repositório privado</span>
+                  </div>
+                </div>
+
+                <div class="case-visual" aria-label="Conceito de arquitetura do wApps">
+                  <div class="case-visual-header">
+                    <span>Codegen Full-stack · Conceito</span>
+                    <span>Privado</span>
+                  </div>
+                  <div class="case-visual-body">
+                    <div class="gen-stack">
+                      <div class="gen-step">
+                        <span class="gen-code">01</span>
+                        <div>
+                          <strong>Modelagem visual de entidades e fluxos</strong>
+                          <span>Construção rápida de telas, formulários e regras de sistemas internos.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step is-current">
+                        <span class="gen-code">02</span>
+                        <div>
+                          <strong>Geração de front-end e back-end</strong>
+                          <span>Emissão de código legível e estruturado pronto para manutenção humana.</span>
+                        </div>
+                      </div>
+                      <div class="gen-step">
+                        <span class="gen-code">03</span>
+                        <div>
+                          <strong>Exportação livre sem runtime proprietário</strong>
+                          <span>O projeto nasce independente para evoluir fora da ferramenta quando crescer.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Bottom Interactive Step Switcher & Progress Hairlines -->
+            <div class="cases-controls" role="tablist" aria-label="Navegar entre os projetos">
+              <div class="cases-controls-inner is-flex">
+                <button type="button" class="case-tab-btn active" role="tab" aria-selected="true" data-category="integracao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">01 · npm</span>
+                  <span class="case-tab-title">bib</span>
+                </button>
+                <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-category="integracao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">02 · OData</span>
+                  <span class="case-tab-title">D1Sheet</span>
+                </button>
+                <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-category="integracao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">03 · Proxy</span>
+                  <span class="case-tab-title">SheetVerse</span>
+                </button>
+                <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-category="aplicacao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">04 · App</span>
+                  <span class="case-tab-title">Smart Guide</span>
+                </button>
+                <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-category="integracao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">05 · SQL</span>
+                  <span class="case-tab-title">data-2-sql</span>
+                </button>
+                <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-category="aplicacao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">06 · GED</span>
+                  <span class="case-tab-title">papyrus</span>
+                </button>
+                <button type="button" class="case-tab-btn" role="tab" aria-selected="false" data-category="aplicacao">
+                  <span class="case-tab-progress" aria-hidden="true"><span class="case-tab-fill"></span></span>
+                  <span class="case-tab-kicker">07 · Codegen</span>
+                  <span class="case-tab-title">wApps</span>
+                </button>
               </div>
-              <a href="projetos/wapps/" class="project-title-link">
-                <h3>wApps</h3>
-              </a>
-              <p class="project-tagline">Construtor de aplicativos sem lock-in</p>
-              <p class="project-desc">
-                Ideia em construção para criar sistemas internos simples e profissionais gerando
-                front-end e back-end exportáveis, evitando prender o projeto à plataforma usada
-                para desenvolvê-lo.
-              </p>
-              <p class="spec-line">
-                <span>Codegen</span><span class="spec-sep">·</span><span>Sem lock-in</span>
-              </p>
-              <div class="project-links">
-                <a href="projetos/wapps/" class="project-primary-link">
-                  Ver página do projeto <span>→</span>
-                </a>
-                <span class="project-ext-muted">Repositório privado</span>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
